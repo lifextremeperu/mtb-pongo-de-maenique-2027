@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog Turístico &amp; Guías de Ruta 2027 – MTB Pongo de Maenique</title>
+  <meta name="description" content="Guías oficiales del Santuario Megantoni, Pongo de Maenique, comunidades Matsigenka y preparación física MTB +4,500 msnm en Cusco." />
+  <link rel="icon" href="/wp-content/uploads/2024/11/icono-100x100.png" sizes="32x32" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/mtb-ia-engine.css?v=2027.6" />
+  <style>
+    body { margin:0; font-family:'Montserrat',sans-serif; background:#F4F6F4; color:#1F2937; }
+    .mtb-hdr { background:#2D9236; padding:10px 20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+    .mtb-hdr nav { display:flex; gap:14px; flex-wrap:wrap; align-items:center; }
+    .mtb-hdr a { color:#fff; text-decoration:none; font-weight:600; font-size:12px; text-transform:uppercase; white-space:nowrap; }
+    .mtb-hdr a.active-link { text-decoration:underline; font-weight:800; }
+    .mtb-hdr a.admin-link { border:1px solid rgba(255,255,255,0.45); background:rgba(0,0,0,0.16); padding:5px 10px; border-radius:6px; }
+    .mtb-hdr a.cta-link { border:1px solid #fff; padding:8px 14px; font-weight:700; }
+    .mtb-hero-sub { background:linear-gradient(rgba(17,24,39,.72),rgba(30,70,29,.84)), url('/wp-content/uploads/2024/11/MTB-Pongo-de-Maenique-5620-scaled.jpg') center/cover; color:#fff; padding:52px 20px; text-align:center; }
+    .mtb-wrap { max-width:1180px; margin:0 auto; padding:32px 18px; }
+    .blog-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:20px; }
+    .blog-card { background:#fff; border:1px solid #E5E7EB; border-radius:14px; overflow:hidden; box-shadow:0 8px 22px rgba(0,0,0,0.05); display:flex; flex-direction:column; }
+    .blog-card img { width:100%; height:200px; object-fit:cover; }
+    .blog-body { padding:18px; flex:1; display:flex; flex-direction:column; }
+    .cat-btn { background:#fff; border:1px solid #D1D5DB; padding:7px 14px; border-radius:999px; font-weight:700; font-size:12px; cursor:pointer; }
+    .cat-btn.active { background:#2D9236; color:#fff; border-color:#2D9236; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Blog",
+    "name":"Blog Oficial MTB Pongo de Maenique & Megantoni",
+    "inLanguage":["es","en"],
+    "publisher":{"@type":"Organization","name":"MTB Pongo de Maenique"}
+  }
+  </script>
+</head>
+<body>
+  <header class="mtb-hdr">
+    <a href="/"><img src="/wp-content/uploads/2025/11/logo-negro.png" alt="MTB Pongo de Maenique" style="height:46px;" /></a>
+    <nav>
+      <a href="/">Inicio</a>
+      <a href="/categorias/">Categorías</a>
+      <a href="/nosotros/">Nosotros</a>
+      <a href="/preguntas-frecuentes/">Preguntas Frecuentes</a>
+      <a href="/la-ruta/">La Ruta</a>
+      <a href="/blog/" class="active-link">Blog</a>
+      <a href="/contacto/">Contacto</a>
+      <a href="/admin-demo/" class="admin-link">Panel Admin</a>
+      <a href="/incripcion-mtb-2026/" class="cta-link">INSCRIBIRME</a>
+    </nav>
+  </header>
+
+  <section class="mtb-hero-sub">
+    <span class="mtb-wl-tag">BLOG OFICIAL · RUTAS, SELVA Y PREPARACIÓN</span>
+    <h1 style="font-size:36px; font-weight:900; margin:6px 0 10px 0;">Megantoni, Pongo de Maenique &amp; Guías de Entrenamiento</h1>
+    <p style="max-width:740px; margin:0 auto; font-size:14.5px; color:#E5E7EB;">Descubre los paisajes del Santuario Nacional de Megantoni, el Pongo de Maenique y guías prácticas de preparación para la Edición 2027.</p>
+  </section>
+
+  <main class="mtb-wrap">
+    <div id="blog-filters" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px;"></div>
+    <div id="blog-grid" class="blog-grid"></div>
+  </main>
+
+  <!-- Modal Lector de Artículo + CTA Lista de Espera -->
+  <div id="blog-modal" style="position:fixed; inset:0; background:rgba(0,0,0,0.72); z-index:99997; display:none; align-items:center; justify-content:center; padding:18px; overflow-y:auto;">
+    <div style="background:#fff; max-width:740px; width:100%; border-radius:16px; overflow:hidden; max-height:90vh; overflow-y:auto; position:relative;">
+      <button type="button" id="bm-close" style="position:sticky; float:right; top:12px; margin:12px; background:#111827; color:#fff; border:none; border-radius:999px; width:34px; height:34px; font-weight:800; cursor:pointer;">✕</button>
+      <img id="bm-img" src="" style="width:100%; height:260px; object-fit:cover;" />
+      <div style="padding:26px;">
+        <span id="bm-cat" style="background:#ECFDF5; color:#166534; font-size:11px; font-weight:800; padding:4px 10px; border-radius:999px;"></span>
+        <h2 id="bm-title" style="margin:10px 0; font-size:24px; font-weight:900;"></h2>
+        <p id="bm-body" style="font-size:14.5px; line-height:1.75; color:#374151;"></p>
+
+        <div style="margin-top:24px; background:#141916; color:#fff; padding:20px; border-radius:12px; border-top:4px solid #2D9236;">
+          <h3 style="margin:0 0 6px 0; font-size:17px;">🚴 ¿Quieres vivir esta ruta en la Edición 2027?</h3>
+          <p style="font-size:12.5px; color:#D1D5DB; margin:0 0 12px 0;">Únete a la lista prioritaria 2027 y recibe la guía completa en tu correo:</p>
+          <form id="bm-wl-form" style="display:grid; grid-template-columns:1fr 1fr auto; gap:8px;">
+            <input required name="nombre" placeholder="Tu nombre" style="padding:9px; border-radius:6px; border:none; font-size:12.5px;" />
+            <input required type="email" name="email" placeholder="tu@correo.com" style="padding:9px; border-radius:6px; border:none; font-size:12.5px;" />
+            <button type="submit" style="background:#2D9236; color:#fff; border:none; padding:9px 14px; border-radius:6px; font-weight:700; cursor:pointer; font-size:12.5px;">Anotarme →</button>
+          </form>
+          <div id="bm-wl-ok" style="margin-top:8px; font-size:12.5px; color:#4ADE80; font-weight:700;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/data/mtb_data_bundle.js?v=2027.6"></script>
+  <script src="/assets/js/mtb-i18n-en.js?v=2027.6"></script>
+  <script src="/assets/js/mtb-ia-engine.js?v=2027.6"></script>
+  <script src="/assets/js/mtb-cart-checkout.js?v=2027.6"></script>
+  <script>
+    (function () {
+      let currentCat = "Todas";
+      let currentSlug = "";
+      function getLang() { return localStorage.getItem("mtb_lang_2027") || "es"; }
+
+      function renderBlog() {
+        const arts = window.MTB_PONGO_DATA.articulosBlog6 || [];
+        const lang = getLang();
+        const enMap = (window.MTB_I18N_EN && window.MTB_I18N_EN.exact) || {};
+        const cats = ["Todas", ...new Set(arts.map(a => a.categoria))];
+        document.getElementById("blog-filters").innerHTML = cats.map(c => {
+          const lbl = lang === "en" ? (c === "Todas" ? "All" : (enMap[c] || c)) : c;
+          return `<button class="cat-btn ${c === currentCat ? "active" : ""}" data-c="${c}">${lbl}</button>`;
+        }).join("");
+        document.querySelectorAll(".cat-btn").forEach(b => b.addEventListener("click", () => { currentCat = b.dataset.c; renderBlog(); }));
+
+        const shown = currentCat === "Todas" ? arts : arts.filter(a => a.categoria === currentCat);
+        document.getElementById("blog-grid").innerHTML = shown.map(a => {
+          const catLbl = lang === "en" ? (enMap[a.categoria] || a.categoria) : a.categoria;
+          const timeLbl = lang === "en" ? a.tiempo.replace("min lectura", "min read") : a.tiempo;
+          return `
+          <article class="blog-card">
+            <img src="${a.imagen}" alt="${lang === "en" ? a.titulo_en : a.titulo_es}" loading="lazy" />
+            <div class="blog-body">
+              <div style="font-size:11px; font-weight:800; color:#2D9236; text-transform:uppercase;">${catLbl} · ${timeLbl}</div>
+              <h3 style="margin:6px 0 8px 0; font-size:17px; font-weight:800; line-height:1.3;">${lang === "en" ? a.titulo_en : a.titulo_es}</h3>
+              <p style="font-size:13px; color:#4B5563; line-height:1.55; flex:1;">${lang === "en" ? a.resumen_en : a.resumen_es}</p>
+              <button type="button" class="mtb-btn-primary read-art-btn" data-id="${a.id}" style="margin-top:10px; padding:10px;">${lang === "en" ? "Read Full Guide + Join Waitlist →" : "Leer Guía Completa →"}</button>
+            </div>
+          </article>
+        `; }).join("");
+
+        document.querySelectorAll(".read-art-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const art = arts.find(x => String(x.id) === btn.dataset.id);
+            if (!art) return;
+            currentSlug = art.slug;
+            document.getElementById("bm-img").src = art.imagen;
+            const catLbl = lang === "en" ? (enMap[art.categoria] || art.categoria) : art.categoria;
+            const timeLbl = lang === "en" ? art.tiempo.replace("min lectura", "min read") : art.tiempo;
+            document.getElementById("bm-cat").textContent = `${catLbl} · ${timeLbl}`;
+            document.getElementById("bm-title").textContent = lang === "en" ? art.titulo_en : art.titulo_es;
+            document.getElementById("bm-body").textContent = lang === "en" ? art.cuerpo_en : art.cuerpo_es;
+            document.getElementById("bm-wl-ok").textContent = "";
+            document.getElementById("blog-modal").style.display = "flex";
+          });
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        renderBlog();
+        document.getElementById("bm-close").addEventListener("click", () => document.getElementById("blog-modal").style.display = "none");
+        document.getElementById("bm-wl-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          const leads = JSON.parse(localStorage.getItem("mtb_leads_2027") || "[]");
+          leads.unshift({
+            id: Date.now(),
+            nombre: fd.get("nombre"),
+            email: fd.get("email"),
+            whatsapp: "Desde Blog Oficial",
+            pais: "Por confirmar",
+            categoria: "Artículo: " + currentSlug,
+            origen: "Blog Oficial",
+            utm_source: "blog_" + currentSlug,
+            utm_campaign: "seo_organico",
+            ts: new Date().toISOString(),
+          });
+          localStorage.setItem("mtb_leads_2027", JSON.stringify(leads));
+          document.getElementById("bm-wl-ok").textContent = getLang() === "en"
+            ? "✅ Done! You have been added to the 2027 Priority List."
+            : "✅ ¡Listo! Quedaste anotado en la lista prioritaria 2027.";
+          e.target.reset();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

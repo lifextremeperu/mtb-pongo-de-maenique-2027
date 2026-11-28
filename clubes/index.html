@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clubes, Instituciones y Referidos 2027 – MTB Pongo de Maenique</title>
+  <link rel="icon" href="/wp-content/uploads/2024/11/icono-100x100.png" sizes="32x32" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/mtb-ia-engine.css?v=2027.6" />
+  <style>
+    body { margin:0; font-family:'Montserrat',sans-serif; background:#F4F6F4; color:#1F2937; }
+    .mtb-hero-sub { background:linear-gradient(rgba(17,24,39,.72),rgba(30,70,29,.84)), url('/wp-content/uploads/2024/11/MTB-Pongo-de-Maenique-5657-scaled.jpg') center/cover; color:#fff; padding:56px 20px; text-align:center; }
+    .mtb-wrap { max-width:1180px; margin:0 auto; padding:34px 18px; }
+    .mtb-card { background:#fff; border:1px solid #E5E7EB; border-radius:14px; padding:24px; box-shadow:0 8px 24px rgba(0,0,0,0.05); margin-bottom:24px; }
+    .mtb-badge { display:inline-block; padding:3px 10px; border-radius:999px; font-size:11px; font-weight:700; background:#ECFDF5; color:#166534; border:1px solid #A7F3D0; }
+    .mtb-table-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:12.5px; }
+    th { background:#111827; color:#fff; text-align:left; padding:10px; font-size:11.5px; text-transform:uppercase; }
+    td { padding:10px; border-bottom:1px solid #E5E7EB; vertical-align:middle; }
+    .mtb-hdr { background:#2D9236; padding:10px 20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+    .mtb-hdr nav { display:flex; gap:14px; flex-wrap:wrap; align-items:center; }
+    .mtb-hdr a { color:#fff; text-decoration:none; font-weight:600; font-size:12px; text-transform:uppercase; white-space:nowrap; }
+    .mtb-btn-sm { background:#2D9236; color:#fff; border:none; border-radius:6px; padding:6px 10px; font-size:11.5px; font-weight:700; cursor:pointer; text-decoration:none; display:inline-block; }
+    .mtb-btn-sm.dark { background:#111827; }
+  </style>
+</head>
+<body>
+  <header class="mtb-hdr">
+    <a href="/" style="display:flex; align-items:center; gap:10px;">
+      <img src="/wp-content/uploads/2025/11/logo-negro.png" alt="MTB Pongo de Maenique" style="height:46px;" />
+    </a>
+    <nav>
+      <a href="/">Inicio</a>
+      <a href="/categorias/">Categorías</a>
+      <a href="/nosotros/">Nosotros</a>
+      <a href="/preguntas-frecuentes/">Preguntas Frecuentes</a>
+      <a href="/la-ruta/">La Ruta</a>
+      <a href="/blog/">Blog</a>
+      <a href="/contacto/">Contacto</a>
+      <a href="/admin-demo/?tab=clubes" style="border:1px solid rgba(255,255,255,0.45); background:rgba(0,0,0,0.16); padding:5px 10px; border-radius:6px;">Panel Admin</a>
+      <a href="/incripcion-mtb-2026/" style="border:1px solid #fff; padding:8px 14px; font-weight:700;">INSCRIBIRME</a>
+    </nav>
+  </header>
+
+  <section class="mtb-hero-sub">
+    <span class="mtb-wl-tag">M6 · CLUBES, FEDERACIONES, REFERIDOS Y CONCURSOS</span>
+    <h1 style="font-size:38px; font-weight:900; margin:6px 0 10px 0;">Inscribe a tu Club y Corre el Pongo de Maenique 2027</h1>
+    <p style="max-width:760px; margin:0 auto; font-size:15px; color:#E5E7EB;">Beneficio oficial para clubes afiliados y equipos MTB: <strong>10 % de descuento con cupón propio</strong> + <strong>Promo 6×5 automática</strong> (inscribe 6 corredores y solo se facturan 5).</p>
+  </section>
+
+  <main class="mtb-wrap">
+    <div class="mtb-grid-2" style="margin-bottom:24px;">
+      <!-- Registrar nuevo club -->
+      <div class="mtb-card">
+        <span class="mtb-badge">ALTA INSTANTÁNEA DE CLUB</span>
+        <h2 style="margin:8px 0 6px 0; font-size:21px; font-weight:800;">Inscribe a tu Club y Obtén tu Cupón</h2>
+        <p style="font-size:13px; color:#4B5563;">Genera al instante el código de descuento rastreable de tu club (compatible con M4 y Panel Admin).</p>
+        <form id="club-reg-form">
+          <div class="mtb-field" style="margin-bottom:10px;"><label>Nombre del Club / Asociación</label><input required name="nombre" placeholder="Ej. Cusco Trail Riders" /></div>
+          <div class="mtb-grid-2" style="margin-bottom:10px;">
+            <div class="mtb-field"><label>Región / Ciudad</label><input required name="region" placeholder="Cusco / Arequipa / Lima" /></div>
+            <div class="mtb-field"><label>Correo del Delegado</label><input required type="email" name="email" placeholder="capitan@club.pe" /></div>
+          </div>
+          <div class="mtb-grid-2" style="margin-bottom:12px;">
+            <div class="mtb-field"><label>WhatsApp</label><input required name="telefono" placeholder="+51 984 000 000" /></div>
+            <div class="mtb-field"><label>Corredores estimados</label><input required name="miembros" value="6 corredores (6x5)" /></div>
+          </div>
+          <button type="submit" class="mtb-btn-primary">Generar Cupón de Club (10% OFF + 6x5) →</button>
+        </form>
+        <div id="club-reg-out" style="margin-top:12px;"></div>
+      </div>
+
+      <!-- Referidos + Concurso -->
+      <div class="mtb-card">
+        <span class="mtb-badge" style="background:#FEF3C7; color:#92400E; border-color:#F59E0B;">REFERIDOS &amp; SORTEO OFICIAL 2027</span>
+        <h2 style="margin:8px 0 6px 0; font-size:21px; font-weight:800;">Programa de Referidos &amp; Sorteo de 1 Cupo</h2>
+        <div style="background:#F9FAFB; border:1px solid #E5E7EB; border-radius:10px; padding:12px; margin-bottom:14px;">
+          <strong style="font-size:13px;">🔗 Genera tu enlace de referido por corredor:</strong>
+          <div style="display:flex; gap:8px; margin-top:6px;">
+            <input id="ref-rider-name" placeholder="Tu dorsal o apellido (ej. QUISPE)" style="flex:1; padding:8px; border:1px solid #D1D5DB; border-radius:6px; font-size:12.5px;" />
+            <button type="button" id="ref-gen-btn" class="mtb-btn-sm">Crear Link</button>
+          </div>
+          <div id="ref-out" style="font-size:12px; margin-top:6px; color:#166534; font-weight:700;"></div>
+        </div>
+
+        <h3 style="margin:0 0 8px 0; font-size:15px; font-weight:800;">🎁 Concurso Oficial: Gana 1 Inscripción Solo Carrera 2027</h3>
+        <form id="sorteo-form">
+          <div class="mtb-grid-2" style="margin-bottom:8px;">
+            <div class="mtb-field"><input required name="nombre" placeholder="Nombre completo" /></div>
+            <div class="mtb-field"><input required type="email" name="email" placeholder="Correo electrónico" /></div>
+          </div>
+          <label style="display:flex; gap:6px; font-size:11px; color:#4B5563; margin-bottom:10px;">
+            <input type="checkbox" required /> Acepto bases del sorteo 2027 y suscripción a Lista de Espera (Ley N.º 29733).
+          </label>
+          <button type="submit" class="mtb-btn-secondary" style="width:100%;">Participar en Sorteo 2027 →</button>
+        </form>
+        <div id="sorteo-out" style="font-size:12.5px; color:#166534; font-weight:700; margin-top:8px;"></div>
+      </div>
+    </div>
+
+    <!-- Directorio Real de 25 Instituciones y Clubes -->
+    <div class="mtb-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+        <div>
+          <span class="mtb-badge">DIRECTORIO OFICIAL VERIFICADO (FEDEPECI + CLUBES + OPERADORES MTB)</span>
+          <h2 style="margin:4px 0 0 0; font-size:22px; font-weight:800;">25 Clubes e Instituciones Ciclistas del Perú (Listos para Convocatoria Oficial)</h2>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input id="club-search" placeholder="Buscar club, región o cupón..." style="padding:8px 12px; border:1px solid #D1D5DB; border-radius:8px; font-size:12.5px;" />
+          <a href="/admin-demo/?tab=clubes" class="mtb-btn-sm dark">✉️ Enviar Comunicados Oficiales en Panel Admin →</a>
+        </div>
+      </div>
+      <div class="mtb-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Institución / Club</th>
+              <th>Tipo &amp; Región</th>
+              <th>Contacto Verificado</th>
+              <th>Cupón Asignado</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody id="clubes-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script src="/assets/data/mtb_data_bundle.js?v=2027.6"></script>
+  <script src="/assets/js/mtb-i18n-en.js?v=2027.6"></script>
+  <script src="/assets/js/mtb-ia-engine.js?v=2027.6"></script>
+  <script src="/assets/js/mtb-cart-checkout.js?v=2027.6"></script>
+  <script>
+    (function () {
+      const KEY = "mtb_clubes_state_2027";
+      function getClubes() {
+        try {
+          const r = localStorage.getItem(KEY);
+          return r ? JSON.parse(r) : (window.MTB_PONGO_DATA.clubes25 || []);
+        } catch (e) { return window.MTB_PONGO_DATA.clubes25 || []; }
+      }
+      function renderTable(q) {
+        const list = getClubes();
+        const term = (q || "").toLowerCase();
+        const filtered = list.filter(c => (c.nombre + " " + c.region + " " + c.tipo + " " + c.cupon_asignado).toLowerCase().includes(term));
+        document.getElementById("clubes-tbody").innerHTML = filtered.map(c => `
+          <tr>
+            <td><strong>#${c.id}</strong></td>
+            <td><strong>${c.nombre}</strong><br><span style="font-size:11px; color:#6B7280;">${c.miembros_est || ""} · Estado: ${c.estado_comunicacion}</span></td>
+            <td><span class="mtb-badge">${c.tipo}</span><br><span style="font-size:11.5px; color:#4B5563;">${c.region}</span></td>
+            <td>${c.email ? `<span style="font-family:monospace;">${c.email}</span>` : `<span style="color:#92400E;">${c.email_alt}</span>`}<br><span style="font-size:11px; color:#6B7280;">${c.telefono}</span></td>
+            <td><strong style="background:#FEF3C7; padding:3px 8px; border-radius:4px; color:#92400E;">${c.cupon_asignado}</strong><br><span style="font-size:11px;">${c.descuento}</span></td>
+            <td>
+              <a class="mtb-btn-sm" href="/incripcion-mtb-2026/?cupon=${encodeURIComponent(c.cupon_asignado)}">Usar Cupón</a>
+            </td>
+          </tr>
+        `).join("");
+      }
+      document.addEventListener("DOMContentLoaded", () => {
+        renderTable("");
+        document.getElementById("club-search").addEventListener("input", (e) => renderTable(e.target.value));
+
+        document.getElementById("club-reg-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          const nom = fd.get("nombre").trim();
+          const slug = nom.replace(/[^A-Za-z0-9]/g, "").toUpperCase().slice(0, 10) || "CLUB";
+          const code = `CLUB-${slug}10`;
+          const clubes = getClubes();
+          clubes.unshift({
+            id: clubes.length + 1,
+            nombre: nom,
+            tipo: "Club Registrado Demo",
+            region: fd.get("region"),
+            email: fd.get("email"),
+            email_alt: "",
+            telefono: fd.get("telefono"),
+            web: "Registro Directo 2027",
+            cupon_asignado: code,
+            descuento: "10% OFF + Promo 6x5",
+            miembros_est: fd.get("miembros"),
+            estado_comunicacion: "Cupón Activo",
+          });
+          localStorage.setItem(KEY, JSON.stringify(clubes));
+          renderTable("");
+          document.getElementById("club-reg-out").innerHTML = `<div style="background:#ECFDF5; border:1px solid #2D9236; padding:12px; border-radius:8px; font-size:13px;">✅ ¡Club registrado! Tu cupón activo es <strong>${code}</strong>. <a href="/incripcion-mtb-2026/?cupon=${code}">Ir a Inscripción →</a></div>`;
+          e.target.reset();
+        });
+
+        document.getElementById("ref-gen-btn").addEventListener("click", () => {
+          const val = (document.getElementById("ref-rider-name").value || "RIDER2027").replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+          const link = `${window.location.origin}/incripcion-mtb-2026/?utm_source=referido_${val}&cupon=REF-${val}`;
+          document.getElementById("ref-out").innerHTML = `Enlace rastreable listo: <span style="font-family:monospace;">${link}</span>`;
+        });
+
+        document.getElementById("sorteo-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          const leads = JSON.parse(localStorage.getItem("mtb_leads_2027") || "[]");
+          leads.unshift({
+            id: Date.now(),
+            nombre: fd.get("nombre"),
+            email: fd.get("email"),
+            whatsapp: "Participante Sorteo",
+            pais: "Perú",
+            categoria: "Concurso Solo Carrera 2027",
+            origen: "Concurso / Sorteo Clubes (M6)",
+            utm_source: "concurso_2027",
+            utm_campaign: "sorteo_oficial",
+            ts: new Date().toISOString(),
+          });
+          localStorage.setItem("mtb_leads_2027", JSON.stringify(leads));
+          document.getElementById("sorteo-out").textContent = "✅ ¡Participación registrada y sincronizada con la Lista de Espera del Panel Admin!";
+          e.target.reset();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

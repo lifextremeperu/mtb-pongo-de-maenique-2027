@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Cookies – MTB Pongo de Maenique 2027</title>
+  <meta name="description" content="Información sobre el uso de cookies esenciales, preferencias de idioma ES/EN y analítica en MTB Pongo de Maenique." />
+  <link rel="icon" href="/wp-content/uploads/2024/11/icono-100x100.png" sizes="32x32" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/mtb-ia-engine.css?v=2027.6" />
+  <style>
+    body { margin:0; font-family:'Montserrat',sans-serif; background:#F4F6F4; color:#1F2937; }
+    .mtb-hdr { background:#2D9236; padding:10px 20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+    .mtb-hdr nav { display:flex; gap:14px; flex-wrap:wrap; align-items:center; }
+    .mtb-hdr a { color:#fff; text-decoration:none; font-weight:600; font-size:12px; text-transform:uppercase; white-space:nowrap; }
+    .mtb-hdr a.admin-link { border:1px solid rgba(255,255,255,0.45); background:rgba(0,0,0,0.16); padding:5px 10px; border-radius:6px; }
+    .mtb-hdr a.cta-link { border:1px solid #fff; padding:8px 14px; font-weight:700; }
+    .legal-hero { background:#111827; color:#fff; padding:44px 20px; text-align:center; border-bottom:4px solid #2D9236; }
+    .legal-wrap { max-width:920px; margin:28px auto; background:#fff; border:1px solid #E5E7EB; border-radius:16px; padding:32px 28px; box-shadow:0 8px 24px rgba(0,0,0,0.05); }
+    .legal-wrap h2 { font-size:18px; font-weight:800; color:#111827; margin:24px 0 8px 0; border-bottom:1px solid #E5E7EB; padding-bottom:6px; }
+    .legal-wrap p, .legal-wrap li { font-size:13.5px; line-height:1.7; color:#374151; }
+  </style>
+</head>
+<body>
+  <header class="mtb-hdr">
+    <a href="/"><img src="/wp-content/uploads/2025/11/logo-negro.png" alt="MTB Pongo de Maenique" style="height:46px;" /></a>
+    <nav>
+      <a href="/">Inicio</a>
+      <a href="/categorias/">Categorías</a>
+      <a href="/nosotros/">Nosotros</a>
+      <a href="/preguntas-frecuentes/">Preguntas Frecuentes</a>
+      <a href="/la-ruta/">La Ruta</a>
+      <a href="/blog/">Blog</a>
+      <a href="/contacto/">Contacto</a>
+      <a href="/admin-demo/" class="admin-link">Panel Admin</a>
+      <a href="/incripcion-mtb-2026/" class="cta-link">INSCRIBIRME</a>
+    </nav>
+  </header>
+
+  <section class="legal-hero">
+    <span class="mtb-wl-tag">TRANSPARENCIA DIGITAL · LEY N.º 29733</span>
+    <h1 style="font-size:34px; font-weight:900; margin:6px 0 8px 0;">Política de Cookies</h1>
+    <p style="max-width:680px; margin:0 auto; font-size:14px; color:#D1D5DB;">Cómo utilizamos cookies y almacenamiento local en el navegador para mejorar tu experiencia en MTB Pongo de Maenique.</p>
+  </section>
+
+  <main class="legal-wrap">
+    <h2>1. ¿Qué son las cookies?</h2>
+    <p>Las cookies y claves de almacenamiento local son pequeños archivos que se guardan en tu navegador para recordar tus preferencias (por ejemplo, el idioma Español o Inglés) y ayudarte a completar tu consulta o inscripción sin perder datos.</p>
+
+    <h2>2. Tipos de cookies que utilizamos</h2>
+    <ul>
+      <li><strong>Cookies esenciales y de idioma:</strong> Necesarias para conservar tu idioma elegido (ES/EN), el estado del banner de cookies y el funcionamiento fluido del Asistente Virtual.</li>
+      <li><strong>Medición de visitas:</strong> Nos permiten conocer qué rutas, etapas o paquetes generan mayor interés para mejorar la información que ofrecemos a los corredores nacionales e internacionales.</li>
+    </ul>
+
+    <h2>3. Control de tus preferencias</h2>
+    <p>Puedes desactivar las cookies desde la configuración de tu navegador en cualquier momento o restablecer tu aceptación en este sitio haciendo clic aquí abajo:</p>
+    <div style="margin:14px 0;">
+      <button type="button" id="btn-reset-cookies" class="mtb-btn-secondary" style="background:#2D9236; border-color:#2D9236;">🍪 Restablecer preferencia de cookies</button>
+      <span id="cookie-reset-msg" style="margin-left:10px; font-size:12.5px; font-weight:700; color:#166534;"></span>
+    </div>
+
+    <p style="margin-top:24px;"><a href="/" style="color:#2D9236; font-weight:700;">← Volver al inicio</a></p>
+  </main>
+
+  <script src="/assets/data/mtb_data_bundle.js?v=2027.6"></script>
+  <script src="/assets/js/mtb-i18n-en.js?v=2027.6"></script>
+  <script src="/assets/js/mtb-ia-engine.js?v=2027.6"></script>
+  <script src="/assets/js/mtb-cart-checkout.js?v=2027.6"></script>
+  <script>
+    document.getElementById("btn-reset-cookies").addEventListener("click", function () {
+      localStorage.removeItem("mtb_cookies_ok_2027");
+      document.getElementById("cookie-reset-msg").textContent = "✅ Preferencia restablecida. Al recargar verás nuevamente el aviso de cookies.";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "target": "https://mtbxcpongodemaenique.com",
+  "methodology": "morluto/rea (Reverse Engineer Anything - Web Target)",
+  "cms_detected": "WordPress 7.1.5 + Hello Elementor + Elementor Pro 3.26.1 + WooCommerce 11.3.1",
+  "cloned_pages_count": 21,
+  "cloned_pages": [
+    "/",
+    "/categorias/",
+    "/nosotros/",
+    "/preguntas-frecuentes/",
+    "/preguntas_frecuentes_2026/",
+    "/la-ruta/",
+    "/contacto/",
+    "/incripcion-mtb-2026/",
+    "/inscripcion/",
+    "/registro/",
+    "/reglamento-mtb-pongo-de-maenique/",
+    "/noticias/",
+    "/tienda/",
+    "/carrito/",
+    "/finalizar-compra/",
+    "/mi-cuenta/",
+    "/producto/primera-tarifa/",
+    "/producto/segunda-tarifa/",
+    "/producto/tercera-tarifa/",
+    "/producto/cuarta-tarifa/",
+    "/producto/quinta-tarifa/"
+  ],
+  "primary_assets_downloaded": 311,
+  "secondary_assets_downloaded": 25,
+  "local_directory": "C:\\Users\\ASUS\\OneDrive\\VARIOS\\Documentos\\GPTS IA\\BIOVET AI\\Lifextreme-Web-AI\\mtb-pongo-de-maenique"
+}

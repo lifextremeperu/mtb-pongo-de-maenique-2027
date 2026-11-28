@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel de Administración · MTB Pongo de Maenique 2027</title>
+  <link rel="icon" href="/wp-content/uploads/2024/11/icono-100x100.png" sizes="32x32" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/mtb-ia-engine.css?v=2027.6" />
+  <style>
+    body { margin:0; font-family:'Montserrat',sans-serif; background:#F1F5F2; color:#111827; }
+    .adm-header { background:#111827; color:#fff; padding:18px 22px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; border-bottom:4px solid #2D9236; }
+    .adm-wrap { max-width:1320px; margin:0 auto; padding:22px 16px 40px 16px; }
+    .adm-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
+    .adm-tab { background:#fff; border:1px solid #D1D5DB; padding:10px 14px; border-radius:8px; font-weight:700; font-size:12.5px; cursor:pointer; color:#374151; font-family:inherit; }
+    .adm-tab.active { background:#2D9236; color:#fff; border-color:#2D9236; }
+    .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(185px,1fr)); gap:12px; margin-bottom:20px; }
+    .kpi-card { background:#fff; border:1px solid #E5E7EB; border-radius:12px; padding:16px; box-shadow:0 4px 14px rgba(0,0,0,0.04); }
+    .kpi-val { font-size:28px; font-weight:900; color:#111827; margin-top:4px; }
+    .adm-panel { background:#fff; border:1px solid #E5E7EB; border-radius:14px; padding:22px; box-shadow:0 6px 20px rgba(0,0,0,0.05); margin-bottom:20px; }
+    .adm-info-box { border-left:4px solid #2D9236; background:#F0FDF4; border-radius:10px; padding:14px 18px; margin-bottom:18px; font-size:13px; color:#1F2937; line-height:1.55; }
+    .adm-table-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:12.5px; }
+    th { background:#111827; color:#fff; text-align:left; padding:10px; font-size:11px; text-transform:uppercase; }
+    td { padding:9px 10px; border-bottom:1px solid #E5E7EB; vertical-align:middle; }
+    .pill { display:inline-block; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700; }
+    .pill.ok { background:#ECFDF5; color:#166534; }
+    .pill.warn { background:#FEF3C7; color:#92400E; }
+    .btn-xs { background:#2D9236; color:#fff; border:none; border-radius:7px; padding:7px 12px; font-size:12px; font-weight:700; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:5px; font-family:inherit; }
+    .btn-xs.dark { background:#111827; }
+    .btn-xs.gold { background:#DC9A0E; color:#111827; }
+    .btn-xs.red { background:#FEE2E2; color:#991B1B; border:1px solid #FCA5A5; }
+    #mail-modal { position:fixed; inset:0; background:rgba(0,0,0,0.72); z-index:99999; display:none; align-items:center; justify-content:center; padding:18px; }
+    #mail-modal.open { display:flex; }
+    .drawer-box { display:none; background:#F9FAFB; border:1.5px solid #2D9236; border-radius:12px; padding:18px; margin-bottom:18px; }
+    .drawer-box.open { display:block; }
+    .roi-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:10px 0 12px 0; }
+    @media (max-width: 768px) {
+      .adm-header { padding: 14px 12px; gap: 10px; }
+      .adm-header h1 { font-size: 17px !important; line-height: 1.25; }
+      .adm-wrap { padding: 12px 10px 44px 10px; }
+      .adm-tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 6px; margin-bottom: 14px; gap: 6px; scrollbar-width: none; }
+      .adm-tabs::-webkit-scrollbar { display: none; }
+      .adm-tab { flex-shrink: 0; white-space: nowrap; padding: 9px 12px; font-size: 12px; }
+      .adm-panel { padding: 16px 12px; }
+      .adm-info-box { padding: 12px 14px; font-size: 12.5px; }
+      .kpi-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); gap: 10px; }
+      .kpi-val { font-size: 21px; }
+      .adm-panel input[type="search"], .adm-panel input[type="text"], .adm-panel select { max-width: 100%; }
+      .roi-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .adm-header a, .adm-tabs, #mtb-header-lang-switch, #mtb-chatbot-launcher, #mtb-cookie-banner, .no-print { display:none !important; }
+      body { background:#fff; }
+      .adm-panel { box-shadow:none; border-color:#D1D5DB; }
+    }
+  </style>
+</head>
+<body>
+  <header class="adm-header">
+    <div>
+      <div style="font-size:11px; font-weight:700; color:#4ADE80; letter-spacing:0.6px;">MTB PONGO DE MAENIQUE · EDICIÓN 2027</div>
+      <h1 style="margin:3px 0 3px 0; font-size:22px; font-weight:900;">Panel de Administración — MTB Pongo de Maenique 2027</h1>
+      <div style="font-size:12.5px; color:#D1D5DB;">Gestiona inscripciones, cupos, interesados, clubes, auspiciadores y tu equipo de marketing desde un solo lugar.</div>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+      <a href="/" class="btn-xs">🌐 Volver a la Web</a>
+    </div>
+  </header>
+
+  <main class="adm-wrap">
+    <div class="adm-tabs" id="adm-tabs">
+      <button class="adm-tab active" data-tab="dashboard">📊 Resumen General</button>
+      <button class="adm-tab" data-tab="inscritos">🏅 Inscripciones y Dorsales</button>
+      <button class="adm-tab" data-tab="leads">📋 Personas Interesadas</button>
+      <button class="adm-tab" data-tab="agencias">🤝 Auspiciadores (100 Agencias)</button>
+      <button class="adm-tab" data-tab="clubes">🚴 Clubes y Federaciones (25)</button>
+      <button class="adm-tab" data-tab="marketing">🎬 Equipo de Marketing</button>
+      <button class="adm-tab" data-tab="mercados">🌍 Investigador de Mercados</button>
+      <button class="adm-tab" data-tab="correos">✉️ Correos Automáticos</button>
+      <button class="adm-tab" data-tab="dossier">✨ Qué Mejoramos en tu Web</button>
+      <button class="adm-tab" data-tab="presupuesto">💼 Propuesta y Presupuesto</button>
+    </div>
+
+    <div id="tab-content"></div>
+  </main>
+
+  <!-- Modal Redactor / Envío de Correos -->
+  <div id="mail-modal">
+    <div style="background:#fff; max-width:680px; width:100%; border-radius:14px; padding:24px; max-height:90vh; overflow-y:auto;">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #E5E7EB; padding-bottom:10px; margin-bottom:14px;">
+        <h3 id="mm-title" style="margin:0; font-size:18px; font-weight:800;">Comunicación Oficial</h3>
+        <button type="button" onclick="document.getElementById('mail-modal').classList.remove('open')" style="background:none; border:none; font-size:20px; cursor:pointer;">✕</button>
+      </div>
+      <div class="mtb-field" style="margin-bottom:8px;"><label>Para:</label><input id="mm-to" readonly /></div>
+      <div class="mtb-field" style="margin-bottom:8px;"><label>Asunto:</label><input id="mm-subj" /></div>
+      <div class="mtb-field" style="margin-bottom:12px;"><label>Cuerpo del Correo (puedes editarlo antes de enviar):</label><textarea id="mm-body" rows="11" style="line-height:1.55;"></textarea></div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" id="mm-copy" class="btn-xs dark">📋 Copiar Correo</button>
+        <a id="mm-mailto" href="#" class="btn-xs">✉️ Abrir en mi Correo</a>
+        <button type="button" id="mm-mark-sent" class="btn-xs gold">✅ Marcar como Enviado</button>
+      </div>
+      <div id="mm-status" style="margin-top:10px; font-size:12.5px; color:#166534; font-weight:700;"></div>
+    </div>
+  </div>
+
+  <script src="/assets/data/mtb_data_bundle.js?v=2027.6"></script>
+  <script src="/assets/js/mtb-i18n-en.js?v=2027.6"></script>
+  <script src="/assets/js/mtb-ia-engine.js?v=2027.6"></script>
+  <script src="/assets/js/mtb-cart-checkout.js?v=2027.6"></script>
+  <script src="/assets/js/mtb-marketing-studio.js?v=2027.6"></script>
+  <script src="/assets/js/mtb-market-research.js?v=2027.6"></script>
+  <script>
+    (function () {
+      const DATA = window.MTB_PONGO_DATA || {};
+      const load = (k, fb) => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch (e) { return fb; } };
+      const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+      let currentTab = new URLSearchParams(window.location.search).get("tab") || "dashboard";
+      let modalContext = null;
+
+      function downloadCSV(filename, headers, rows) {
+        const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+        const csv = "\uFEFF" + [headers.map(esc).join(","), ...rows.map(r => r.map(esc).join(","))].join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        a.click();
+      }
+
+      function openMailModal(ctx) {
+        modalContext = ctx;
+        document.getElementById("mm-title").textContent = ctx.title;
+        document.getElementById("mm-to").value = ctx.to || "(Sin correo directo — contactar por teléfono o web)";
+        document.getElementById("mm-subj").value = ctx.subject;
+        document.getElementById("mm-body").value = ctx.body;
+        document.getElementById("mm-status").textContent = "";
+        document.getElementById("mm-mailto").href = ctx.to ? `mailto:${encodeURIComponent(ctx.to)}?subject=${encodeURIComponent(ctx.subject)}&body=${encodeURIComponent(ctx.body)}` : "#";
+        document.getElementById("mail-modal").classList.add("open");
+      }
+
+      function friendlyEventName(ev) {
+        const map = {
+          page_view: "Visitó una página",
+          generate_lead: "Dejó sus datos",
+          chatbot_query: "Escribió al Asistente",
+          purchase_demo: "Nueva inscripción",
+          whatsapp_click: "Hizo clic en WhatsApp",
+          begin_checkout: "Consultó precios e inscripción"
+        };
+        return map[ev] || "Actividad en la web";
+      }
+
+      function renderTab() {
+        document.querySelectorAll(".adm-tab").forEach(t => t.classList.toggle("active", t.dataset.tab === currentTab));
+        const box = document.getElementById("tab-content");
+        box.removeAttribute("data-i18n-skip");
+        const inscritos = load("mtb_inscritos_2027", DATA.inscritosSeed || []);
+        const cats = load("mtb_categorias_state_2027", DATA.categorias11 || []);
+        const leads = load("mtb_leads_2027", []);
+        const events = load("mtb_analytics_2027", []);
+        const agencias = load("mtb_agencias_state_2027", DATA.agencias100 || []);
+        const clubes = load("mtb_clubes_state_2027", DATA.clubes25 || []);
+        const b2b = load("mtb_b2b_auspiciadores_2027", []);
+        const reclamos = load("mtb_reclamaciones_2027", []);
+
+        const totalIngresos = inscritos.reduce((s, r) => s + (Number(r.monto) || 0), 0);
+        const totalOcupados = cats.reduce((s, c) => s + (c.ocupados || 0), 0);
+        const totalAforo = cats.reduce((s, c) => s + (c.aforo || 0), 0);
+
+        /* ===== TAB 1: RESUMEN GENERAL ===== */
+        if (currentTab === "dashboard") {
+          box.innerHTML = `
+            <div class="adm-info-box">
+              <strong>💡 ¿Para qué sirve esta sección?</strong>
+              <p style="margin:4px 0 0 0;">Aquí ves de un vistazo cómo va tu evento 2027: ingresos estimados, cupos ocupados, cuántas personas dejaron sus datos y qué páginas visitan más.</p>
+            </div>
+            <div class="kpi-grid">
+              <div class="kpi-card"><div style="font-size:11px;font-weight:700;color:#6B7280;">RECAUDACIÓN ESTIMADA</div><div class="kpi-val" style="color:#2D9236;">\$${totalIngresos.toLocaleString()}</div><div style="font-size:11px;">${inscritos.length} corredores con dorsal</div></div>
+              <div class="kpi-card"><div style="font-size:11px;font-weight:700;color:#6B7280;">CUPOS OCUPADOS</div><div class="kpi-val">${totalOcupados}/${totalAforo}</div><div style="font-size:11px;">En las 11 categorías</div></div>
+              <div class="kpi-card"><div style="font-size:11px;font-weight:700;color:#6B7280;">PERSONAS INTERESADAS</div><div class="kpi-val">${leads.length}</div><div style="font-size:11px;">Lista de espera y Asistente</div></div>
+              <div class="kpi-card"><div style="font-size:11px;font-weight:700;color:#6B7280;">AGENCIAS PARA AUSPICIO</div><div class="kpi-val">${agencias.length}</div><div style="font-size:11px;">+ ${b2b.length} empresas agregadas</div></div>
+              <div class="kpi-card"><div style="font-size:11px;font-weight:700;color:#6B7280;">CLUBES Y FEDERACIONES</div><div class="kpi-val">${clubes.length}</div><div style="font-size:11px;">Con cupón 10% + promo 6×5</div></div>
+              <div class="kpi-card"><div style="font-size:11px;font-weight:700;color:#6B7280;">ACTIVIDAD EN LA WEB</div><div class="kpi-val">${events.length}</div><div style="font-size:11px;">Acciones registradas hoy</div></div>
+            </div>
+            <div class="adm-panel">
+              <h3 style="margin:0 0 12px 0; font-size:17px;">📡 Actividad Reciente de los Visitantes</h3>
+              <div class="adm-table-wrap">
+                <table>
+                  <thead><tr><th>Hora</th><th>¿Qué hizo?</th><th>Sección de la Web</th><th>¿De dónde llegó?</th></tr></thead>
+                  <tbody>${events.slice(0, 15).map(e => `<tr><td>${(e.ts || "").slice(11, 19)}</td><td><span class="pill ok">${friendlyEventName(e.event)}</span></td><td>${e.page}</td><td>${e.utms ? e.utms.utm_source : "directo"}</td></tr>`).join("")}</tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        }
+
+        /* ===== TAB 2: INSCRIPCIONES Y DORSALES (M4 COMPLETO AQUÍ ADENTRO) ===== */
+        if (currentTab === "inscritos") {
+          const tarifas = DATA.tarifas5 || [];
+          box.innerHTML = `
+            <div class="adm-info-box">
+              <strong>💡 ¿Para qué sirve esta sección?</strong>
+              <p style="margin:4px 0 0 0;">Aquí controlas a todos los corredores inscritos, ves cuántos cupos quedan en cada una de las 11 categorías y puedes registrar nuevos participantes con cálculo automático de la promoción 6×5 y número de dorsal inmediato.</p>
+            </div>
+
+            <div class="adm-panel">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                <h2 style="margin:0; font-size:19px;">🏅 Corredores Inscritos y Dorsales Asignados</h2>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button type="button" id="toggle-reg-drawer" class="btn-xs">➕ Registrar Nuevo Corredor (Calcular 6×5 y Dorsal)</button>
+                  <button type="button" id="exp-inscritos" class="btn-xs dark">📥 Descargar Lista en Excel (CSV)</button>
+                </div>
+              </div>
+
+              <!-- Formulario Completo de Inscripción, Promo 6x5 y Dorsales dentro del Admin -->
+              <div id="adm-reg-drawer" class="drawer-box">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                  <strong style="font-size:15px; color:#166534;">📝 Registrar Corredor / Probar Cálculo 6×5 y Dorsal Único</strong>
+                  <span style="font-size:12px; color:#4B5563;">Los cupos se descuentan al instante al guardar</span>
+                </div>
+                <form id="adm-new-rider-form">
+                  <div class="mtb-grid-2" style="margin-bottom:10px;">
+                    <div class="mtb-field">
+                      <label>1. Categoría (11 disponibles)</label>
+                      <select id="adm-cat-sel" name="cat_id" required>
+                        ${cats.map(c => {
+                          const left = Math.max(0, c.aforo - c.ocupados);
+                          return `<option value="${c.id}" ${left === 0 ? "disabled" : ""}>${c.nombre} — Quedan ${left} de ${c.aforo} cupos</option>`;
+                        }).join("")}
+                      </select>
+                    </div>
+                    <div class="mtb-field">
+                      <label>2. Tarifa Oficial 2027</label>
+                      <select id="adm-tar-sel" name="tarifa_id" required>
+                        ${tarifas.map(t => `<option value="${t.id}">${t.nombre} — \$${t.precio_usd} USD</option>`).join("")}
+                      </select>
+                    </div>
+                    <div class="mtb-field">
+                      <label>N.º de Participantes (6 corren, pagan 5)</label>
+                      <input type="number" id="adm-qty-in" name="cantidad" min="1" max="12" value="1" required />
+                    </div>
+                    <div class="mtb-field">
+                      <label>Código de Cupón de Club (Opcional)</label>
+                      <input type="text" id="adm-cup-in" name="cupon" placeholder="Ej. CLUB-PROBIKE10" />
+                    </div>
+                  </div>
+
+                  <div id="adm-live-summary" style="background:#ECFDF5; border:1px solid #2D9236; border-radius:8px; padding:12px 14px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;"></div>
+
+                  <div class="mtb-grid-2" style="margin-bottom:12px;">
+                    <div class="mtb-field"><label>Nombre Completo *</label><input required name="nombre" placeholder="Ej. Carlos Mendoza" /></div>
+                    <div class="mtb-field"><label>DNI / Pasaporte *</label><input required name="documento" placeholder="Ej. 70451234" /></div>
+                    <div class="mtb-field"><label>Correo Electrónico *</label><input required type="email" name="email" placeholder="corredor@ejemplo.com" /></div>
+                    <div class="mtb-field"><label>WhatsApp *</label><input required name="whatsapp" placeholder="+51 984 000 000" /></div>
+                    <div class="mtb-field"><label>País / Ciudad *</label><input required name="pais" value="Perú · Cusco" /></div>
+                    <div class="mtb-field"><label>Talla de Polo</label><select name="talla"><option>S</option><option selected>M</option><option>L</option><option>XL</option></select></div>
+                    <div class="mtb-field"><label>Club o Equipo</label><input name="club" placeholder="Independiente o nombre del club" /></div>
+                    <div class="mtb-field"><label>Contacto de Emergencia *</label><input required name="emergencia" placeholder="Nombre y teléfono" /></div>
+                  </div>
+                  <button type="submit" class="mtb-btn-primary">🏅 Guardar Inscripción y Asignar Dorsal →</button>
+                </form>
+                <div id="adm-dorsal-ticket-out"></div>
+              </div>
+
+              <div class="adm-table-wrap">
+                <table>
+                  <thead><tr><th>Dorsal</th><th>Corredor</th><th>Categoría</th><th>Tarifa / Monto</th><th>Club / Cupón</th><th>Estado</th><th>Acción</th></tr></thead>
+                  <tbody>${inscritos.map((r, idx) => `
+                    <tr>
+                      <td><strong style="background:#FDE047; padding:3px 8px; border-radius:4px; border:1px solid #111827;">${r.dorsal}</strong></td>
+                      <td><strong>${r.nombre}</strong><br><span style="font-size:11px;color:#6B7280;">${r.email} · ${r.whatsapp}</span></td>
+                      <td>${r.categoria}</td>
+                      <td>${r.tarifa}<br><strong>\$${r.monto} USD</strong></td>
+                      <td>${r.club || "-"}<br><span style="font-size:11px;">Cupón: ${r.cupon || "-"}</span></td>
+                      <td><span class="pill ok">Confirmado</span></td>
+                      <td><button type="button" class="btn-xs dark resend-dorsal" data-idx="${idx}">✉️ Reenviar Dorsal</button></td>
+                    </tr>
+                  `).join("")}</tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="adm-panel">
+              <h3 style="margin:0 0 12px 0; font-size:17px;">📦 Control de Cupos en las 11 Categorías</h3>
+              <div class="mtb-cat-grid">${cats.map(c => {
+                const left = Math.max(0, c.aforo - c.ocupados);
+                const pct = Math.min(100, Math.round((c.ocupados / c.aforo) * 100));
+                return `
+                  <div class="mtb-cat-card ${left === 0 ? "soldout" : ""}">
+                    <div style="font-weight:800;font-size:12.5px;">${c.nombre}</div>
+                    <div style="font-size:11px;color:#6B7280;">Dorsales ${c.rango_dorsal}</div>
+                    <div class="mtb-bar-bg"><div class="mtb-bar-fill" style="width:${pct}%;background:${left===0?"#DC2626":"#2D9236"}"></div></div>
+                    <div style="font-size:11.5px;font-weight:700;margin-bottom:8px;color:${left===0?"#991B1B":"#166534"};">
+                      ${left === 0 ? "⛔ Agotada (Sin cupos)" : `Ocupados ${c.ocupados}/${c.aforo} (Quedan ${left})`}
+                    </div>
+                    <button type="button" class="btn-xs ${left === 0 ? "" : "red"} adm-toggle-cat" data-cid="${c.id}" style="width:100%;justify-content:center;font-size:11px;">
+                      ${left === 0 ? "✅ Habilitar Cupos" : "🔒 Marcar Agotada"}
+                    </button>
+                  </div>`;
+              }).join("")}</div>
+            </div>
+          `;
+
+          const drawer = box.querySelector("#adm-reg-drawer");
+          box.querySelector("#toggle-reg-drawer").addEventListener("click", () => drawer.classList.toggle("open"));
+
+          const tarSel = box.querySelector("#adm-tar-sel");
+          const qtyIn = box.querySelector("#adm-qty-in");
+          const cupIn = box.querySelector("#adm-cup-in");
+          const catSel = box.querySelector("#adm-cat-sel");
+          const liveBox = box.querySelector("#adm-live-summary");
+
+          const calcAdmPrice = () => {
+            const tObj = tarifas.find(t => t.id === tarSel.value) || tarifas[0];
+            const qty = Math.max(1, parseInt(qtyIn.value || "1", 10));
+            const freeSlots = Math.floor(qty / 6);
+            const paidSlots = qty - freeSlots;
+            const subtotal = paidSlots * (tObj ? tObj.precio_usd : 490);
+            const code = cupIn.value.trim().toUpperCase();
+            const validClub = clubes.find(cl => cl.cupon_asignado === code);
+            const desc = (validClub || code.startsWith("CLUB-")) ? Math.round(subtotal * 0.10) : 0;
+            const total = Math.max(0, subtotal - desc);
+            liveBox.innerHTML = `
+              <div>
+                <strong>Resumen del cálculo:</strong> ${qty} cupo(s) ·
+                ${freeSlots > 0 ? `<span style="color:#166534;font-weight:800;">🎉 Promo 6×5 aplicada (${freeSlots} gratis)</span>` : "Si inscribes 6 corredores, el 6.º es gratis (6×5)."}
+                ${desc > 0 ? ` · Cupón ${code} (-10%: -\$$${desc})` : ""}
+              </div>
+              <div style="font-size:20px;font-weight:900;color:#111827;">Total: \$${total} USD</div>
+            `;
+            return { total, tObj, qty, code };
+          };
+          tarSel.addEventListener("change", calcAdmPrice);
+          qtyIn.addEventListener("input", calcAdmPrice);
+          cupIn.addEventListener("input", calcAdmPrice);
+          calcAdmPrice();
+
+          box.querySelector("#adm-new-rider-form").addEventListener("submit", (ev) => {
+            ev.preventDefault();
+            const { total, tObj, qty, code } = calcAdmPrice();
+            const fd = new FormData(ev.target);
+            const latestCats = load("mtb_categorias_state_2027", DATA.categorias11 || []);
+            const cIdx = latestCats.findIndex(c => c.id === catSel.value);
+            if (cIdx < 0 || latestCats[cIdx].ocupados + qty > latestCats[cIdx].aforo) {
+              alert("No quedan suficientes cupos en esa categoría.");
+              return;
+            }
+            const baseNum = parseInt(latestCats[cIdx].rango_dorsal.split("-")[0], 10);
+            const dorsalCode = `${latestCats[cIdx].prefijo}-${baseNum + latestCats[cIdx].ocupados + 1}`;
+            latestCats[cIdx].ocupados += qty;
+            save("mtb_categorias_state_2027", latestCats);
+
+            const nuevo = {
+              dorsal: dorsalCode,
+              nombre: fd.get("nombre"),
+              documento: fd.get("documento"),
+              email: fd.get("email"),
+              whatsapp: fd.get("whatsapp"),
+              pais: fd.get("pais"),
+              categoria: latestCats[cIdx].nombre,
+              tarifa: `${tObj.nombre} (\$${tObj.precio_usd})`,
+              cantidad: qty,
+              monto: total,
+              talla: fd.get("talla"),
+              club: fd.get("club") || "Independiente",
+              emergencia: fd.get("emergencia"),
+              cupon: code || "-",
+              estado_pago: "Confirmado",
+              fecha: new Date().toISOString().slice(0, 10)
+            };
+            const list = load("mtb_inscritos_2027", DATA.inscritosSeed || []);
+            list.unshift(nuevo);
+            save("mtb_inscritos_2027", list);
+            renderTab();
+            const freshDrawer = document.getElementById("adm-reg-drawer");
+            if (freshDrawer) freshDrawer.classList.add("open");
+            const out = document.getElementById("adm-dorsal-ticket-out");
+            if (out) {
+              out.innerHTML = `
+                <div class="mtb-dorsal-ticket" style="margin-top:14px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+                    <div>
+                      <strong style="color:#166534;">✅ ¡Corredor registrado y cupo descontado!</strong>
+                      <div style="font-size:14px;margin-top:4px;"><strong>${nuevo.nombre}</strong> · ${nuevo.categoria} · \$${nuevo.monto} USD</div>
+                    </div>
+                    <div class="mtb-dorsal-number" style="font-size:28px;">${dorsalCode}</div>
+                  </div>
+                </div>`;
+            }
+          });
+
+          box.querySelectorAll(".adm-toggle-cat").forEach(btn => {
+            btn.addEventListener("click", () => {
+              const latestCats = load("mtb_categorias_state_2027", DATA.categorias11 || []);
+              const item = latestCats.find(c => c.id === btn.dataset.cid);
+              if (item) {
+                item.ocupados = item.ocupados >= item.aforo ? Math.max(1, Math.floor(item.aforo * 0.6)) : item.aforo;
+                save("mtb_categorias_state_2027", latestCats);
+                renderTab();
+              }
+            });
+          });
+
+          box.querySelector("#exp-inscritos").addEventListener("click", () => {
+            downloadCSV("inscritos_mtb_pongo_2027.csv", ["Dorsal","Nombre","Email","WhatsApp","Pais","Categoria","Tarifa","MontoUSD","Club","Cupon","Estado","Fecha"], inscritos.map(r => [r.dorsal,r.nombre,r.email,r.whatsapp,r.pais,r.categoria,r.tarifa,r.monto,r.club,r.cupon,r.estado_pago,r.fecha]));
+          });
+          box.querySelectorAll(".resend-dorsal").forEach(btn => {
+            btn.addEventListener("click", () => {
+              const r = inscritos[Number(btn.dataset.idx)];
+              openMailModal({
+                title: `Reenviar Confirmación y Dorsal #${r.dorsal}`,
+                to: r.email,
+                subject: `Confirmación MTB Pongo de Maenique 2027 · Tu Dorsal #${r.dorsal}`,
+                body: `Hola ${r.nombre},\n\nConfirmamos tu inscripción en el MTB Pongo de Maenique 2027 (06 al 10 de octubre de 2027).\n\n• Dorsal asignado: #${r.dorsal}\n• Categoría: ${r.categoria}\n• Modalidad: ${r.tarifa}\n• Club: ${r.club || "Independiente"}\n\n¡Nos vemos en Quillabamba!\nOrganización MTB Pongo de Maenique`,
+              });
+            });
+          });
+        }
+
+        /* ===== TAB 3: PERSONAS INTERESADAS ===== */
+        if (currentTab === "leads") {
+          box.innerHTML = `
+            <div class="adm-info-box">
+              <strong>💡 ¿Para qué sirve esta sección?</strong>
+              <p style="margin:4px 0 0 0;">Aquí aparecen todas las personas que dejaron sus datos pidiendo información en la portada, en el blog o conversando con el Asistente Virtual, listas para contactarse o descargar en Excel.</p>
+            </div>
+            <div class="adm-panel">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                <h2 style="margin:0; font-size:19px;">📋 Personas Interesadas (${leads.length})</h2>
+                <button type="button" id="exp-leads" class="btn-xs">📥 Descargar Lista en Excel (CSV)</button>
+              </div>
+              <div class="adm-table-wrap">
+                <table>
+                  <thead><tr><th>Fecha</th><th>Nombre</th><th>Correo y WhatsApp</th><th>País</th><th>Categoría de Interés</th><th>¿Dónde se registró?</th></tr></thead>
+                  <tbody>${leads.map(l => `
+                    <tr>
+                      <td style="font-size:11px;">${(l.ts || "").slice(0, 16).replace("T", " ")}</td>
+                      <td><strong>${l.nombre}</strong></td>
+                      <td><span style="font-family:monospace;">${l.email}</span><br><span style="font-size:11px;">${l.whatsapp}</span></td>
+                      <td>${l.pais}</td>
+                      <td>${l.categoria}</td>
+                      <td><span class="pill ok">${l.origen}</span></td>
+                    </tr>
+                  `).join("")}</tbody>
+                </table>
+              </div>
+            </div>
+            ${reclamos.length ? `
+              <div class="adm-panel">
+                <h3 style="margin:0 0 12px 0; font-size:17px;">📖 Registros del Libro de Reclamaciones Virtual (${reclamos.length})</h3>
+                <div class="adm-table-wrap">
+                  <table>
+                    <thead><tr><th>Código</th><th>Fecha</th><th>Consumidor</th><th>Tipo / Servicio</th><th>Detalle</th></tr></thead>
+                    <tbody>${reclamos.map(rc => `<tr><td><strong>${rc.codigo}</strong></td><td>${rc.fecha}</td><td>${rc.nombre}<br><span style="font-size:11px;">${rc.email}</span></td><td><span class="pill warn">${rc.tipo}</span><br>${rc.servicio}</td><td>${rc.detalle}</td></tr>`).join("")}</tbody>
+                  </table>
+                </div>
+              </div>
+            ` : ""}
+          `;
+          box.querySelector("#exp-leads").addEventListener("click", () => {
+            downloadCSV("personas_interesadas_mtb_2027.csv", ["Nombre","Email","WhatsApp","Pais","Categoria","Origen","Fecha"], leads.map(l => [l.nombre,l.email,l.whatsapp,l.pais,l.categoria,l.origen,l.ts]));
+          });
+        }
+
+        /* ===== TAB 4: 100 AGENCIAS AUSPICIADORAS (M7 COMPLETO AQUÍ ADENTRO) ===== */
+        if (currentTab === "agencias") {
+          box.innerHTML = `
+            <div class="adm-info-box">
+              <strong>💡 ¿Para qué sirve esta sección?</strong>
+              <p style="margin:4px 0 0 0;">Tienes cargada una lista real de <strong>100 agencias de turismo</strong> que podrían auspiciar tu evento o vender paquetes. Elige cualquier empresa, cambia su estado de seguimiento y haz clic en <strong>"Escribir Correo"</strong> para generar automáticamente una carta personalizada.</p>
+            </div>
+
+            <!-- 4 Paquetes de Auspicio -->
+            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-bottom:18px;">
+              <div class="kpi-card" style="border-top:4px solid #DC9A0E;">
+                <div style="font-size:10.5px;font-weight:800;color:#92400E;">PAQUETE PRINCIPAL</div>
+                <div style="font-size:15px;font-weight:800;margin:4px 0;">Title Sponsor Paititi</div>
+                <div style="font-size:22px;font-weight:900;">\$5,000 USD</div>
+                <div style="font-size:11.5px;color:#4B5563;margin-top:4px;">Logo en jersey, dorsales, arcos, video oficial + 6 cupos Todo Soporte.</div>
+              </div>
+              <div class="kpi-card" style="border-top:4px solid #2D9236;">
+                <div style="font-size:10.5px;font-weight:800;color:#166534;">AUSPICIADOR DE RUTA</div>
+                <div style="font-size:15px;font-weight:800;margin:4px 0;">Oro Megantoni</div>
+                <div style="font-size:22px;font-weight:900;">\$2,500 USD</div>
+                <div style="font-size:11.5px;color:#4B5563;margin-top:4px;">Branding en 2 campamentos e hidratación + correos + 3 cupos.</div>
+              </div>
+              <div class="kpi-card" style="border-top:4px solid #374151;">
+                <div style="font-size:10.5px;font-weight:800;color:#374151;">MARCAS Y TIENDAS</div>
+                <div style="font-size:15px;font-weight:800;margin:4px 0;">Plata Maenique</div>
+                <div style="font-size:22px;font-weight:900;">\$1,200 USD</div>
+                <div style="font-size:11.5px;color:#4B5563;margin-top:4px;">Stand en entrega de kits + activación y voucher en kit oficial.</div>
+              </div>
+              <div class="kpi-card" style="border-top:4px solid #0284C7;">
+                <div style="font-size:10.5px;font-weight:800;color:#0369A1;">AGENCIAS DE TURISMO</div>
+                <div style="font-size:15px;font-weight:800;margin:4px 0;">Agencia Aliada</div>
+                <div style="font-size:22px;font-weight:900;">15% Comisión</div>
+                <div style="font-size:11.5px;color:#4B5563;margin-top:4px;">Vende paquetes pre/post carrera con enlace propio a turistas.</div>
+              </div>
+            </div>
+
+            <div class="adm-panel">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                <div>
+                  <h2 style="margin:0; font-size:19px;">🤝 Directorio de 100 Agencias Posibles Auspiciadoras</h2>
+                  <div style="font-size:12px;color:#4B5563;">Empresas registradas adicionalmente desde el formulario comercial: <strong>${b2b.length}</strong></div>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button type="button" id="toggle-b2b-drawer" class="btn-xs">➕ Agregar Empresa Interesada</button>
+                  <button type="button" onclick="window.print()" class="btn-xs gold">📄 Imprimir Propuesta</button>
+                  <button type="button" id="exp-ag100" class="btn-xs dark">📥 Descargar 100 Agencias (Excel)</button>
+                </div>
+              </div>
+
+              <div id="adm-b2b-drawer" class="drawer-box">
+                <strong style="font-size:14px;color:#166534;">Registrar Nueva Empresa / Marca Interesada en Auspiciar</strong>
+                <form id="adm-b2b-form" style="margin-top:10px;">
+                  <div class="mtb-grid-2" style="margin-bottom:10px;">
+                    <div class="mtb-field"><label>Empresa o Agencia *</label><input required name="empresa" placeholder="Ej. Andes Bike Store" /></div>
+                    <div class="mtb-field"><label>Persona de Contacto *</label><input required name="contacto" placeholder="Ej. Gerencia Comercial" /></div>
+                    <div class="mtb-field"><label>Correo *</label><input required type="email" name="email" placeholder="gerencia@empresa.com" /></div>
+                    <div class="mtb-field"><label>WhatsApp *</label><input required name="whatsapp" placeholder="+51 984 000 000" /></div>
+                  </div>
+                  <div class="mtb-grid-2" style="margin-bottom:10px;">
+                    <div class="mtb-field">
+                      <label>Paquete de Interés</label>
+                      <select name="nivel">
+                        <option>Title Sponsor Paititi ($5,000)</option>
+                        <option>Oro Megantoni ($2,500)</option>
+                        <option>Plata Maenique ($1,200)</option>
+                        <option>Agencia Aliada (15% Comisión)</option>
+                      </select>
+                    </div>
+                    <div class="mtb-field"><label>Nota o Propuesta</label><input name="mensaje" placeholder="Ej. Quiere auspiciar hidratación y stands" /></div>
+                  </div>
+                  <button type="submit" class="btn-xs">Guardar Empresa Interesada →</button>
+                </form>
+              </div>
+
+              ${b2b.length ? `<div style="background:#ECFDF5;border:1px solid #2D9236;border-radius:10px;padding:12px;margin-bottom:14px;font-size:12.5px;"><strong>🔥 Empresas interesadas guardadas:</strong> ${b2b.map(x => `${x.empresa} (${x.nivel} - ${x.email})`).join(" | ")}</div>` : ""}
+
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+                <input id="adm-ag-q" placeholder="Buscar por nombre, correo, RUC o ciudad..." style="flex:1; min-width:220px; padding:8px 12px; border:1px solid #D1D5DB; border-radius:8px; font-size:12.5px;" />
+                <select id="adm-ag-esp" style="padding:8px 12px; border:1px solid #D1D5DB; border-radius:8px; font-size:12.5px;">
+                  <option value="">Todas las especialidades</option>
+                  <option>MTB &amp; Turismo de Aventura</option>
+                  <option>Trekking &amp; Rutas Cusco/Selva</option>
+                  <option>Expediciones Selva &amp; Naturaleza</option>
+                  <option>Operador Receptivo (Paquetes MTB)</option>
+                </select>
+              </div>
+
+              <div class="adm-table-wrap">
+                <table>
+                  <thead><tr><th>#</th><th>Agencia / RUC</th><th>Especialidad</th><th>Contacto</th><th>Paquete Sugerido</th><th>Estado de Contacto</th><th>Acción</th></tr></thead>
+                  <tbody id="adm-ag-body"></tbody>
+                </table>
+              </div>
+            </div>
+          `;
+
+          box.querySelector("#toggle-b2b-drawer").addEventListener("click", () => {
+            box.querySelector("#adm-b2b-drawer").classList.toggle("open");
+          });
+          box.querySelector("#adm-b2b-form").addEventListener("submit", (ev) => {
+            ev.preventDefault();
+            const fd = new FormData(ev.target);
+            const list = load("mtb_b2b_auspiciadores_2027", []);
+            list.unshift({
+              id: Date.now(),
+              empresa: fd.get("empresa"),
+              contacto: fd.get("contacto"),
+              email: fd.get("email"),
+              whatsapp: fd.get("whatsapp"),
+              nivel: fd.get("nivel"),
+              mensaje: fd.get("mensaje")
+            });
+            save("mtb_b2b_auspiciadores_2027", list);
+            renderTab();
+          });
+
+          const renderAgRows = () => {
+            const q = (box.querySelector("#adm-ag-q").value || "").toLowerCase();
+            const esp = box.querySelector("#adm-ag-esp").value;
+            const list = load("mtb_agencias_state_2027", DATA.agencias100 || []);
+            const filtered = list.filter(a => (!esp || a.especialidad === esp) && (a.nombre + " " + a.email + " " + a.ruc + " " + a.ciudad).toLowerCase().includes(q));
+            box.querySelector("#adm-ag-body").innerHTML = filtered.map(a => `
+              <tr>
+                <td><strong>#${a.id}</strong><br><span class="pill ok">${a.score_afinidad}%</span></td>
+                <td><strong>${a.nombre}</strong><br><span style="font-size:11px;color:#6B7280;">RUC ${a.ruc} · ${a.rep_legal}</span></td>
+                <td>${a.especialidad}<br><span style="font-size:11px;color:#6B7280;">${a.ciudad}</span></td>
+                <td><span style="font-family:monospace;">${a.email}</span><br><span style="font-size:11px;color:#2D9236;">${a.web}</span></td>
+                <td><strong>${a.nivel_auspicio_sugerido}</strong></td>
+                <td>
+                  <select class="ag-status-sel" data-id="${a.id}" style="padding:4px 6px;border-radius:6px;border:1px solid #D1D5DB;font-size:11.5px;">
+                    ${["Por contactar","Contactado","Interesado","Propuesta enviada","Confirmado"].map(st => `<option ${a.estado_crm === st ? "selected" : ""}>${st}</option>`).join("")}
+                  </select>
+                </td>
+                <td><button type="button" class="btn-xs dark gen-ag-mail" data-id="${a.id}">✉️ Escribir Correo</button></td>
+              </tr>
+            `).join("");
+
+            box.querySelectorAll(".ag-status-sel").forEach(sel => {
+              sel.addEventListener("change", () => {
+                const l = load("mtb_agencias_state_2027", DATA.agencias100 || []);
+                const item = l.find(x => String(x.id) === sel.dataset.id);
+                if (item) { item.estado_crm = sel.value; save("mtb_agencias_state_2027", l); }
+              });
+            });
+            box.querySelectorAll(".gen-ag-mail").forEach(btn => {
+              btn.addEventListener("click", () => {
+                const l = load("mtb_agencias_state_2027", DATA.agencias100 || []);
+                const a = l.find(x => String(x.id) === btn.dataset.id);
+                if (!a) return;
+                openMailModal({
+                  type: "agencia",
+                  id: a.id,
+                  title: `Propuesta Oficial de Auspicio → ${a.nombre}`,
+                  to: a.email,
+                  subject: `Propuesta de Alianza y Auspicio · MTB Pongo de Maenique 2027 (Cusco – Megantoni)`,
+                  body: `Estimado equipo de ${a.nombre} (${a.rep_legal}),\n\nPor su liderazgo en ${a.especialidad} en ${a.ciudad}, queremos invitarlos a formar parte de la Edición 2027 del MTB Pongo de Maenique (06 al 10 de octubre de 2027, +300 km y +4,500 msnm hacia el Santuario Megantoni).\n\nPropuesta recomendada para ${a.nombre}:\n• Modalidad sugerida: ${a.nivel_auspicio_sugerido}\n• Exposición frente a corredores nacionales e internacionales en ruta Cusco–Quillabamba–Ivochote.\n• Opción de comercializar paquetes pre/post carrera con 15% de comisión.\n\nQuedamos atentos para agendar una breve llamada o enviarles el dossier completo.\n\nSaludos cordiales,\nDirección Comercial · MTB Pongo de Maenique\nWhatsApp: +51 913 642 185`,
+                });
+              });
+            });
+          };
+          box.querySelector("#adm-ag-q").addEventListener("input", renderAgRows);
+          box.querySelector("#adm-ag-esp").addEventListener("change", renderAgRows);
+          box.querySelector("#exp-ag100").addEventListener("click", () => {
+            const list = load("mtb_agencias_state_2027", DATA.agencias100 || []);
+            downloadCSV("100_agencias_auspiciadoras_mtb_pongo.csv", ["ID","Nombre","RUC","Email","Web","Ciudad","Especialidad","Paquete_Sugerido","Estado"], list.map(a => [a.id,a.nombre,a.ruc,a.email,a.web,a.ciudad,a.especialidad,a.nivel_auspicio_sugerido,a.estado_crm]));
+          });
+          renderAgRows();
+        }
+
+        /* ===== TAB 5: 25 CLUBES Y FEDERACIONES (M6 COMPLETO AQUÍ ADENTRO) ===== */
+        if (currentTab === "clubes") {
+          box.innerHTML = `
+            <div class="adm-info-box">
+              <strong>💡 ¿Para qué sirve esta sección?</strong>
+              <p style="margin:4px 0 0 0;">Directorio de 25 clubes ciclistas, asociaciones y federaciones del Perú (incluyendo FEDEPECI). Cada institución ya cuenta con su código de descuento del 10% más la promoción 6×5, listo para enviarles una invitación oficial por correo o registrar nuevos clubes.</p>
+            </div>
+            <div class="adm-panel">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                <h2 style="margin:0; font-size:19px;">🚴 Clubes, FEDEPECI y Operadores MTB (${clubes.length})</h2>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button type="button" id="toggle-club-drawer" class="btn-xs">➕ Registrar Nuevo Club y Crear Cupón</button>
+                  <button type="button" id="exp-clubes" class="btn-xs dark">📥 Descargar Clubes (Excel)</button>
+                </div>
+              </div>
+
+              <div id="adm-club-drawer" class="drawer-box">
+                <strong style="font-size:14px;color:#166534;">Registrar Nuevo Club Ciclista (crea su código del 10% automático)</strong>
+                <form id="adm-new-club-form" style="margin-top:10px;">
+                  <div class="mtb-grid-2" style="margin-bottom:10px;">
+                    <div class="mtb-field"><label>Nombre del Club / Asociación *</label><input required name="nombre" placeholder="Ej. Cusco Trail Riders" /></div>
+                    <div class="mtb-field"><label>Región / Ciudad *</label><input required name="region" placeholder="Cusco / Lima / Arequipa" /></div>
+                    <div class="mtb-field"><label>Correo del Delegado *</label><input required type="email" name="email" placeholder="capitan@club.pe" /></div>
+                    <div class="mtb-field"><label>WhatsApp *</label><input required name="telefono" placeholder="+51 984 000 000" /></div>
+                  </div>
+                  <button type="submit" class="btn-xs">Crear Club y Asignar Cupón →</button>
+                </form>
+              </div>
+
+              <div style="display:grid; grid-template-columns:1fr auto; gap:10px; align-items:center; margin-bottom:12px;">
+                <input id="adm-cl-q" placeholder="Buscar club, región o cupón..." style="padding:8px 12px; border:1px solid #D1D5DB; border-radius:8px; font-size:12.5px;" />
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <input id="adm-ref-name" placeholder="Apellido para enlace referido (ej. QUISPE)" style="padding:8px 10px; border:1px solid #D1D5DB; border-radius:8px; font-size:12px; width:240px;" />
+                  <button type="button" id="adm-ref-btn" class="btn-xs gold">🔗 Crear Enlace</button>
+                </div>
+              </div>
+              <div id="adm-ref-out" style="font-size:12px; font-weight:700; color:#166534; margin-bottom:10px;"></div>
+
+              <div class="adm-table-wrap">
+                <table>
+                  <thead><tr><th>#</th><th>Institución / Club</th><th>Tipo y Región</th><th>Correo / Canal</th><th>Cupón Asignado</th><th>Estado</th><th>Acción</th></tr></thead>
+                  <tbody id="adm-cl-body"></tbody>
+                </table>
+              </div>
+            </div>
+          `;
+
+          box.querySelector("#toggle-club-drawer").addEventListener("click", () => {
+            box.querySelector("#adm-club-drawer").classList.toggle("open");
+          });
+          box.querySelector("#adm-new-club-form").addEventListener("submit", (ev) => {
+            ev.preventDefault();
+            const fd = new FormData(ev.target);
+            const nom = fd.get("nombre").trim();
+            const slug = nom.replace(/[^A-Za-z0-9]/g, "").toUpperCase().slice(0, 10) || "CLUB";
+            const code = `CLUB-${slug}10`;
+            const list = load("mtb_clubes_state_2027", DATA.clubes25 || []);
+            list.unshift({
+              id: list.length + 1,
+              nombre: nom,
+              tipo: "Club Ciclista",
+              region: fd.get("region"),
+              email: fd.get("email"),
+              email_alt: "",
+              telefono: fd.get("telefono"),
+              web: "Registro 2027",
+              cupon_asignado: code,
+              descuento: "10% OFF + Promo 6×5",
+              miembros_est: "Equipo MTB",
+              estado_comunicacion: "Cupón Activo"
+            });
+            save("mtb_clubes_state_2027", list);
+            renderTab();
+          });
+          box.querySelector("#adm-ref-btn").addEventListener("click", () => {
+            const val = (box.querySelector("#adm-ref-name").value || "RIDER2027").replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+            box.querySelector("#adm-ref-out").textContent = `🔗 Enlace listo para compartir: ${window.location.origin}/?utm_source=referido_${val}`;
+          });
+
+          const renderClRows = () => {
+            const q = (box.querySelector("#adm-cl-q").value || "").toLowerCase();
+            const list = load("mtb_clubes_state_2027", DATA.clubes25 || []);
+            const filtered = list.filter(c => (c.nombre + " " + c.region + " " + c.cupon_asignado).toLowerCase().includes(q));
+            box.querySelector("#adm-cl-body").innerHTML = filtered.map(c => `
+              <tr>
+                <td><strong>#${c.id}</strong></td>
+                <td><strong>${c.nombre}</strong><br><span style="font-size:11px;color:#6B7280;">${c.miembros_est || ""}</span></td>
+                <td><span class="pill ok">${c.tipo}</span><br><span style="font-size:11px;">${c.region}</span></td>
+                <td>${c.email ? `<span style="font-family:monospace;">${c.email}</span>` : `<span style="color:#92400E;">${c.email_alt}</span>`}<br><span style="font-size:11px;">${c.telefono}</span></td>
+                <td><strong>${c.cupon_asignado}</strong><br><span style="font-size:11px;">${c.descuento}</span></td>
+                <td><span class="pill warn">${c.estado_comunicacion}</span></td>
+                <td><button type="button" class="btn-xs dark gen-cl-mail" data-id="${c.id}">✉️ Invitación Oficial</button></td>
+              </tr>
+            `).join("");
+            box.querySelectorAll(".gen-cl-mail").forEach(btn => {
+              btn.addEventListener("click", () => {
+                const l = load("mtb_clubes_state_2027", DATA.clubes25 || []);
+                const c = l.find(x => String(x.id) === btn.dataset.id);
+                if (!c) return;
+                openMailModal({
+                  type: "club",
+                  id: c.id,
+                  title: `Invitación Oficial 2027 → ${c.nombre}`,
+                  to: c.email || "",
+                  subject: `Invitación Oficial MTB Pongo de Maenique 2027 · Beneficio Corporativo para ${c.nombre}`,
+                  body: `Estimada Junta Directiva / Delegado de ${c.nombre} (${c.region}),\n\nExtendemos la invitación oficial a sus corredores para participar en la Edición 2027 del MTB Pongo de Maenique (06 al 10 de octubre de 2027, Cusco – Santuario Nacional de Megantoni).\n\nCondiciones activadas para ${c.nombre}:\n• Código de descuento institucional: ${c.cupon_asignado} (${c.descuento})\n• Regla automática para delegaciones: por cada 6 corredores inscritos, solo se pagan 5 cupos.\n• Todas las categorías oficiales abiertas (Elite, Masters 30–60+, Damas, E-Bike, Duplas y Gravel).\n\nQuedamos a disposición por WhatsApp (+51 913 642 185) para coordinar a su equipo.\n\nAtentamente,\nDirección Deportiva · MTB Pongo de Maenique`,
+                });
+              });
+            });
+          };
+          box.querySelector("#adm-cl-q").addEventListener("input", renderClRows);
+          box.querySelector("#exp-clubes").addEventListener("click", () => {
+            const list = load("mtb_clubes_state_2027", DATA.clubes25 || []);
+            downloadCSV("clubes_ciclistas_peru_mtb_2027.csv", ["ID","Nombre","Tipo","Region","Email","Telefono","Web","Cupon","Estado"], list.map(c => [c.id,c.nombre,c.tipo,c.region,c.email || c.email_alt,c.telefono,c.web,c.cupon_asignado,c.estado_comunicacion]));
+          });
+          renderClRows();
+        }
+
+        /* ===== TAB 6: EQUIPO DE MARKETING ===== */
+        if (currentTab === "marketing") {
+          if (window.MTBMarketingStudio && typeof window.MTBMarketingStudio.mount === "function") {
+            window.MTBMarketingStudio.mount(box);
+          } else {
+            box.innerHTML = `<div class="adm-panel">Cargando estudio creativo...</div>`;
+          }
+        }
+
+        /* ===== TAB 7: CORREOS AUTOMÁTICOS ===== */
+        if (currentTab === "correos") {
+          const seqs = DATA.secuenciasCorreo8 || [];
+          box.innerHTML = `
+            <div class="adm-info-box">
+              <strong>💡 ¿Para qué sirve esta sección?</strong>
+              <p style="margin:4px 0 0 0;">Estos son los 8 mensajes que se enviarán en piloto automático a cada ciclista desde que pide información hasta que recibe su número de dorsal y guía de viaje.</p>
+            </div>
+            <div class="adm-panel">
+              <h2 style="margin:0 0 12px 0; font-size:19px;">✉️ Secuencias de Correos Automáticos para Corredores</h2>
+              <div class="adm-table-wrap">
+                <table>
+                  <thead><tr><th>¿Cuándo se envía?</th><th>Tipo</th><th>Asunto del Correo</th><th>¿Qué recibe el corredor?</th></tr></thead>
+                  <tbody>${seqs.map(s => `<tr><td><strong>${s.disparador}</strong></td><td><span class="pill ok">${s.canal}</span></td><td><strong>${s.asunto}</strong></td><td style="font-size:12px;">${s.resumen}</td></tr>`).join("")}</tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        }
+
+        /* ===== TAB 8: QUÉ MEJORAMOS EN TU WEB ===== */
+        if (currentTab === "dossier") {
+          box.innerHTML = `
+            <div class="adm-info-box">
+              <strong>💡 ¿Para qué sirve esta sección?</strong>
+              <p style="margin:4px 0 0 0;">Resumen sencillo de todo lo que transformamos respecto a tu página original, ideal para revisar cada mejora paso a paso.</p>
+            </div>
+            <div class="adm-panel">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+                <h2 style="margin:0; font-size:20px;">✨ Qué Mejoramos en tu Web (Antes vs. Después)</h2>
+                <a href="/antes/" class="btn-xs gold">📸 Ver Cómo Era Antes</a>
+              </div>
+              <div class="adm-table-wrap">
+                <table>
+                  <thead><tr><th>Mejora</th><th>Cómo estaba antes</th><th>Qué hace ahora por tu evento</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Fechas, textos y credibilidad</strong></td><td>Fechas vencidas, contadores en cero y textos de plantilla ("John Doe / Lorem ipsum").</td><td>Actualizada a la Edición 2027 (Oct 2027), cuenta regresiva viva, traductor Español/Inglés y textos reales.</td></tr>
+                    <tr><td><strong>Captura de ciclistas interesados</strong></td><td>Solo un formulario básico al final con error de seguridad visible.</td><td>Lista prioritaria bajo portada, ventana con Guía Oficial de Ruta e historial ordenado en este panel.</td></tr>
+                    <tr><td><strong>Asistente Virtual Especialista</strong></td><td>Solo un botón simple hacia WhatsApp que no respondía preguntas.</td><td>Atiende 24/7 con toda la info real del Pongo (precios, qué llevar, botes, Megantoni) y deriva a WhatsApp.</td></tr>
+                    <tr><td><strong>Inscripciones, 6×5 y Dorsales</strong></td><td>Sin control de cupos por categoría ni cálculo automático de equipos.</td><td>Aquí en el panel controlas las 11 categorías, promo 6×5 automática, cupones y entrega inmediata de dorsales.</td></tr>
+                    <tr><td><strong>100 Agencias y 25 Clubes + FEDEPECI</strong></td><td>Sin base de auspiciadores ni invitaciones estructuradas para clubes.</td><td>100 agencias reales + 25 clubes listos para generar su carta oficial por correo en un clic.</td></tr>
+                    <tr><td><strong>Departamento de Marketing Integrado</strong></td><td>Sin herramientas de producción ni blog turístico optimizado.</td><td>Blog oficial listo + Estudio creativo que hace guiones, posts, flyers PNG, fotos hiperrealistas y reels cortos.</td></tr>
+                    <tr><td><strong>Páginas Legales y Libro de Reclamaciones</strong></td><td>Sin páginas legales visibles de cumplimiento en Perú.</td><td>Pie de página profesional con Términos, Privacidad, Cookies, Proveedores, ESNNA y Libro de Reclamaciones Virtual.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div style="margin-top:18px;padding:16px;background:#ECFDF5;border:1px solid #2D9236;border-radius:12px;font-size:13px;">
+                <strong>🚀 Siguiente paso cuando nos des tu aprobación:</strong> conectaremos pagos reales con tarjeta (Niubiz / Izipay / Stripe), los envíos automáticos reales por correo y WhatsApp oficial, y la publicación programada de tu equipo de marketing en redes sociales.
+              </div>
+            </div>
+          `;
+        }
+
+        if (currentTab === "presupuesto") {
+          box.innerHTML = `
+            <div class="adm-info-box">
+              <strong>💼 ¿Cómo funciona esta propuesta?</strong> Diseñada especialmente para <strong>MTB Pongo de Maenique 2027</strong> con un precio muy accesible y <strong>pagos 100% por avances reales</strong>: no pagas todo por adelantado, sino únicamente al verificar que cada etapa ya está funcionando en tu web.
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-card" style="border-top:4px solid #2D9236;">
+                <div style="font-size:11px;color:#6B7280;font-weight:700;">INVERSIÓN TOTAL LLAVE EN MANO (OPCIÓN B)</div>
+                <div class="kpi-val" style="color:#166534;">S/ 3,600 <span style="font-size:15px;font-weight:700;color:#4B5563;">($990 USD)</span></div>
+                <div style="font-size:11px;color:#6B7280;margin-top:4px;">Todo el sistema completo en 30 días</div>
+              </div>
+              <div class="kpi-card" style="border-top:4px solid #1D4ED8;">
+                <div style="font-size:11px;color:#6B7280;font-weight:700;">FORMA DE PAGO POR HITOS</div>
+                <div class="kpi-val" style="font-size:22px;color:#1E3A8A;">3 cuotas contra resultados</div>
+                <div style="font-size:11px;color:#6B7280;margin-top:4px;">Semana 1 · Semana 3 · Semana 4</div>
+              </div>
+              <div class="kpi-card" style="border-top:4px solid #DC9A0E;">
+                <div style="font-size:11px;color:#6B7280;font-weight:700;">PUNTO DE EQUILIBRIO REAL</div>
+                <div class="kpi-val" style="font-size:22px;color:#92400E;">Solo 2 inscripciones ($980)</div>
+                <div style="font-size:11px;color:#6B7280;margin-top:4px;">Con tarifa Preventa ($490 USD c/u) se paga solo</div>
+              </div>
+            </div>
+
+            <div class="adm-panel">
+              <h2 style="margin:0 0 6px 0;font-size:19px;font-weight:900;">📅 Cronograma por Plazos, Alcances y Resultados Verificables (30 días)</h2>
+              <p style="margin:0 0 16px 0;font-size:13px;color:#4B5563;">Cada pago se activa únicamente cuando pruebas con tus propios ojos el resultado de esa etapa funcionando en vivo:</p>
+
+              <div class="adm-table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th style="width:16%;">Plazo / Hito</th>
+                      <th style="width:14%;">Inversión</th>
+                      <th style="width:38%;">¿Qué te entregamos? (Alcance)</th>
+                      <th style="width:32%;">Resultado para liberar el pago</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <strong style="color:#166534;">Hito 1 · Semana 1</strong><br/>
+                        <span class="pill ok" style="margin-top:4px;">Días 1 al 7</span><br/>
+                        <span style="font-size:11px;color:#6B7280;">Arranque y Nueva Web</span>
+                      </td>
+                      <td>
+                        <strong style="font-size:16px;color:#111827;">S/ 1,200</strong><br/>
+                        <span style="font-size:12px;color:#4B5563;font-weight:700;">$330 USD</span>
+                      </td>
+                      <td>
+                        <ul style="margin:0;padding-left:16px;line-height:1.6;">
+                          <li>Publicación oficial de la nueva web 2027 en tu dominio.</li>
+                          <li>Selector <strong>Español / Inglés</strong> en la barra superior para extranjeros.</li>
+                          <li>Lista Prioritaria de interesados con aviso rápido.</li>
+                          <li>Bloque Legal completo (6 documentos) y <strong>Libro de Reclamaciones</strong> operativo.</li>
+                        </ul>
+                      </td>
+                      <td>
+                        <span class="pill ok">✔ Entregable verificable</span>
+                        <div style="margin-top:6px;line-height:1.5;">Ves la nueva web publicada en internet (sin textos de prueba) y recibiendo los primeros registros reales de ciclistas interesados en ES/EN.</div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <strong style="color:#1E40AF;">Hito 2 · Semanas 2 y 3</strong><br/>
+                        <span class="pill ok" style="margin-top:4px;background:#DBEAFE;color:#1E40AF;">Días 8 al 21</span><br/>
+                        <span style="font-size:11px;color:#6B7280;">Pagos y Vendedor IA</span>
+                      </td>
+                      <td>
+                        <strong style="font-size:16px;color:#111827;">S/ 1,400</strong><br/>
+                        <span style="font-size:12px;color:#4B5563;font-weight:700;">$385 USD</span>
+                      </td>
+                      <td>
+                        <ul style="margin:0;padding-left:16px;line-height:1.6;">
+                          <li>Pasarela de cobro real con tarjeta (<strong>Niubiz / Izipay / Stripe</strong>) directo a tu cuenta.</li>
+                          <li>Control automático de <strong>11 categorías</strong>, cupos y promo Equipos <strong>6×5</strong>.</li>
+                          <li>Emisión automática de <strong>dorsal único</strong> y envío de bienvenida por correo.</li>
+                          <li><strong>Asistente Especialista 24/7</strong> entrenado con toda tu ruta, Megantoni y logística en el botón de atención web / WhatsApp.</li>
+                        </ul>
+                      </td>
+                      <td>
+                        <span class="pill ok">✔ Entregable verificable</span>
+                        <div style="margin-top:6px;line-height:1.5;">Hacemos una inscripción real de prueba: entra el dinero a tu cuenta, llega el correo con dorsal único y el Asistente responde dudas de ruta y equipos al instante.</div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <strong style="color:#92400E;">Hito 3 · Semana 4</strong><br/>
+                        <span class="pill warn" style="margin-top:4px;">Días 22 al 30</span><br/>
+                        <span class="pill ok" style="margin-top:4px;">Cierre Llave en Mano</span>
+                      </td>
+                      <td>
+                        <strong style="font-size:16px;color:#111827;">S/ 1,000</strong><br/>
+                        <span style="font-size:12px;color:#4B5563;font-weight:700;">$275 USD</span>
+                      </td>
+                      <td>
+                        <ul style="margin:0;padding-left:16px;line-height:1.6;">
+                          <li>Panel de Administración privado con contraseña para tu equipo.</li>
+                          <li>Activación de campañas por correo/WhatsApp a las <strong>100 agencias</strong> y <strong>25 clubes / FEDEPECI</strong>.</li>
+                          <li><strong>Blog Oficial 2027</strong> posicionado en Google + <strong>Equipo de Marketing 4K</strong> (Flyers, Fotos Hiperrealistas, Reels y Guiones).</li>
+                          <li><strong>1 hora de capacitación en vivo</strong> para ti y tu equipo + guía de uso.</li>
+                        </ul>
+                      </td>
+                      <td>
+                        <span class="pill ok">✔ Entregable verificable</span>
+                        <div style="margin-top:6px;line-height:1.5;">Todo el sistema operativo al 100%, primer lote de invitaciones a clubes y agencias enviado, piezas 4K descargadas y tu equipo capacitado.</div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="adm-panel">
+              <h2 style="margin:0 0 6px 0;font-size:18px;font-weight:900;">⚖️ Elige la Modalidad que Mejor se Adapte a tu Arranque</h2>
+              <p style="margin:0 0 14px 0;font-size:13px;color:#4B5563;">Ambas opciones incluyen código 100% tuyo, sin amarres mensuales obligatorios ni comisiones extra por cada ciclista inscrito:</p>
+
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;">
+                <div style="border:1.5px solid #D1D5DB;border-radius:14px;padding:18px;background:#F9FAFB;">
+                  <div style="font-size:11px;font-weight:800;color:#4B5563;text-transform:uppercase;">Opción A · Plan Arranque Rápido</div>
+                  <div style="font-size:26px;font-weight:900;color:#111827;margin:6px 0 4px 0;">S/ 2,600 <span style="font-size:14px;color:#4B5563;">($715 USD)</span></div>
+                  <div style="font-size:12px;color:#166534;font-weight:700;margin-bottom:10px;">Incluye Hito 1 + Hito 2 · Listo en 21 días</div>
+                  <p style="margin:0;font-size:12.5px;color:#374151;line-height:1.6;">
+                    Ideal si quieres salir rápido solo con lo indispensable para cobrar: nueva web bilingüe ES/EN, cobro con tarjeta real, 11 categorías, promo 6×5, dorsales automáticos, bloque legal y Asistente IA 24/7.
+                  </p>
+                </div>
+
+                <div style="border:2px solid #2D9236;border-radius:14px;padding:18px;background:#F0FDF4;position:relative;">
+                  <div style="font-size:11px;font-weight:800;color:#166534;text-transform:uppercase;">⭐ Opción B · Sistema Completo Llave en Mano (RECOMENDADO)</div>
+                  <div style="font-size:26px;font-weight:900;color:#166534;margin:6px 0 4px 0;">S/ 3,600 <span style="font-size:14px;color:#374151;">($990 USD)</span></div>
+                  <div style="font-size:12px;color:#166534;font-weight:700;margin-bottom:10px;">Incluye Hito 1 + Hito 2 + Hito 3 · Listo en 30 días</div>
+                  <p style="margin:0;font-size:12.5px;color:#1F2937;line-height:1.6;">
+                    El paquete completo que ves en esta demo: todo lo de la Opción A <strong>MÁS</strong> Panel Admin privado, base y envíos a <strong>100 agencias y 25 clubes/FEDEPECI</strong>, Blog 2027 para Google, Equipo de Marketing 4K (Flyers, Fotos y Reels) y capacitación en vivo.
+                  </p>
+                </div>
+
+                <div style="border:1.5px dashed #9CA3AF;border-radius:14px;padding:18px;background:#FFFFFF;">
+                  <div style="font-size:11px;font-weight:800;color:#6B7280;text-transform:uppercase;">Acompañamiento Mensual Opcional</div>
+                  <div style="font-size:24px;font-weight:900;color:#111827;margin:6px 0 4px 0;">S/ 350/mes <span style="font-size:13px;color:#4B5563;">($95 USD/mes)</span></div>
+                  <div style="font-size:12px;color:#6B7280;font-weight:700;margin-bottom:10px;">100% Opcional · Sin contrato forzoso</div>
+                  <p style="margin:0;font-size:12.5px;color:#374151;line-height:1.6;">
+                    Solo si deseas que sigamos acompañándote después del Hito 3: soporte prioritario, campañas mensuales nuevas en tu estudio 4K, actualización de cupos y monitoreo técnico continuo.
+                  </p>
+                </div>
+              </div>
+
+              <div style="margin-top:14px;padding:12px 16px;background:#FFFBEB;border:1px solid #FCD34D;border-radius:10px;font-size:12px;color:#78350F;line-height:1.55;">
+                <strong>📌 Cuentas externas a nombre directo del organizador (100% transparentes):</strong> tu propio dominio <code>.com</code>, servidor/correos y consumo de mensajes de IA/WhatsApp tienen un costo operativo estimado muy bajo de <strong>$0 a $25 USD/mes</strong> pagado directamente a tus proveedores según tráfico (y tu pasarela Niubiz/Izipay/Stripe cobra únicamente su comisión normal por venta).
+              </div>
+            </div>
+
+            <div class="adm-panel" style="border:2px solid #111827;">
+              <h2 style="margin:0 0 6px 0;font-size:18px;font-weight:900;">📈 Calculadora de Retorno: ¿En cuántos inscritos recuperas tu inversión?</h2>
+              <p style="margin:0 0 14px 0;font-size:13px;color:#4B5563;">Mueve el número de ciclistas o incluye 1 auspiciador para calcular cuánto genera tu nueva plataforma frente a los <strong>$990 USD (S/ 3,600)</strong> de inversión total:</p>
+
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;align-items:center;">
+                <div style="background:#F9FAFB;padding:16px;border-radius:12px;border:1px solid #E5E7EB;">
+                  <label style="display:block;font-size:12px;font-weight:800;color:#111827;margin-bottom:8px;">
+                    1. ¿Cuántos ciclistas extras atraerá tu Web + Asistente 24/7? <span style="color:#166534;">($490 USD Preventa c/u)</span>
+                  </label>
+                  <div style="display:flex;gap:12px;align-items:center;margin-bottom:14px;">
+                    <input id="roi-riders-range" type="range" min="2" max="50" value="10" style="flex:1;accent-color:#2D9236;cursor:pointer;" />
+                    <input id="roi-riders" type="number" min="2" max="50" value="10" style="width:76px;padding:8px 10px;border:1.5px solid #2D9236;border-radius:8px;font-weight:900;font-size:16px;text-align:center;font-family:inherit;" />
+                  </div>
+                  <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:12.5px;color:#1F2937;font-weight:600;line-height:1.45;">
+                    <input id="roi-sponsor" type="checkbox" checked style="width:18px;height:18px;margin-top:2px;accent-color:#2D9236;" />
+                    <span>2. Sumar <strong>1 Auspiciador Silver ($1,200 USD)</strong> cerrado gracias al portal de las 100 Agencias</span>
+                  </label>
+                </div>
+
+                <div id="roi-result" style="background:#111827;color:#fff;padding:18px 20px;border-radius:14px;"></div>
+              </div>
+
+              <div class="no-print" style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding-top:16px;border-top:1px solid #E5E7EB;">
+                <div style="font-size:13px;color:#374151;font-weight:600;">
+                  ¿Listo para arrancar esta semana con el <strong>Hito 1 (S/ 1,200)</strong>?
+                </div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                  <button type="button" id="btn-print-presupuesto" class="btn-xs dark">🖨️ Imprimir / Guardar Presupuesto en PDF</button>
+                  <a href="https://wa.me/51913642185?text=Hola%2C%20revis%C3%A9%20la%20Propuesta%20y%20Presupuesto%20para%20MTB%20Pongo%20de%20Maenique%202027%20(Opci%C3%B3n%20B%20-%20S%2F%203%2C600%20en%203%20hitos)%20y%20quiero%20aprobar%20el%20arranque%20del%20Hito%201." target="_blank" rel="noopener" class="btn-xs" style="background:#16A34A;padding:10px 18px;font-size:13px;">✅ Aprobar Propuesta por WhatsApp</a>
+                </div>
+              </div>
+            </div>
+          `;
+
+          const ridersInput = document.getElementById("roi-riders");
+          const ridersRange = document.getElementById("roi-riders-range");
+          const sponsorCheck = document.getElementById("roi-sponsor");
+          const resultBox = document.getElementById("roi-result");
+          const fmt = new Intl.NumberFormat("en-US");
+
+          const updateRoi = () => {
+            const count = Math.max(2, Math.min(50, Number(ridersInput.value) || 2));
+            const ridersRev = count * 490;
+            const sponsorRev = sponsorCheck.checked ? 1200 : 0;
+            const gross = ridersRev + sponsorRev;
+            const net = gross - 990;
+            const multiple = (gross / 990).toFixed(1);
+            resultBox.innerHTML = `
+              <div style="font-size:11px;color:#4ADE80;font-weight:800;letter-spacing:0.6px;text-transform:uppercase;">Resultado Estimado para MTB Pongo 2027</div>
+              <div class="roi-grid">
+                <div>
+                  <div style="font-size:11px;color:#D1D5DB;">Ingresos generados (${count} × $490${sponsorCheck.checked ? " + Auspiciador" : ""})</div>
+                  <div style="font-size:24px;font-weight:900;color:#fff;">$${fmt.format(gross)} USD</div>
+                </div>
+                <div>
+                  <div style="font-size:11px;color:#D1D5DB;">Ganancia neta (descontando $990 USD)</div>
+                  <div style="font-size:24px;font-weight:900;color:#4ADE80;">+$${fmt.format(net)} USD</div>
+                </div>
+              </div>
+              <div style="font-size:12px;color:#E5E7EB;background:rgba(255,255,255,0.08);padding:9px 12px;border-radius:8px;">
+                🚀 Recuperas tu inversión <strong>${multiple} veces</strong> (${count} ciclistas = $${fmt.format(ridersRev)} USD${sponsorCheck.checked ? " + $1,200 USD Silver" : ""}).
+              </div>
+            `;
+          };
+
+          ridersInput.addEventListener("input", () => {
+            ridersRange.value = String(Math.max(2, Math.min(50, Number(ridersInput.value) || 2)));
+            updateRoi();
+          });
+          ridersRange.addEventListener("input", () => {
+            ridersInput.value = ridersRange.value;
+            updateRoi();
+          });
+          sponsorCheck.addEventListener("change", updateRoi);
+          document.getElementById("btn-print-presupuesto").addEventListener("click", () => window.print());
+          updateRoi();
+        }
+
+        if (currentTab === "mercados") {
+          box.innerHTML = `<div id="mkt-research-root"><div class="adm-panel">Cargando asesor de investigación de mercados...</div></div>`;
+          if (window.MTBMarketResearch && typeof window.MTBMarketResearch.mount === "function") {
+            window.MTBMarketResearch.mount(document.getElementById("mkt-research-root"), {
+              onOpenMarketing: () => {
+                currentTab = "marketing";
+                renderTab();
+              }
+            });
+          }
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const scrollActiveTabMob = () => {
+          const act = document.querySelector(".adm-tab.active");
+          if (act && window.innerWidth <= 768 && act.scrollIntoView) {
+            act.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+          }
+        };
+        document.querySelectorAll(".adm-tab").forEach(tab => {
+          tab.addEventListener("click", () => {
+            currentTab = tab.dataset.tab;
+            renderTab();
+            scrollActiveTabMob();
+          });
+        });
+
+        document.getElementById("mm-copy").addEventListener("click", () => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(`Asunto: ${document.getElementById("mm-subj").value}\n\n${document.getElementById("mm-body").value}`).catch(() => {});
+          }
+          document.getElementById("mm-status").textContent = "✅ Correo copiado al portapapeles.";
+        });
+
+        document.getElementById("mm-mark-sent").addEventListener("click", () => {
+          if (!modalContext) return;
+          if (modalContext.type === "agencia") {
+            const list = load("mtb_agencias_state_2027", DATA.agencias100 || []);
+            const item = list.find(x => x.id === modalContext.id);
+            if (item) { item.estado_crm = "Propuesta enviada"; save("mtb_agencias_state_2027", list); }
+          } else if (modalContext.type === "club") {
+            const list = load("mtb_clubes_state_2027", DATA.clubes25 || []);
+            const item = list.find(x => x.id === modalContext.id);
+            if (item) { item.estado_comunicacion = "Invitación enviada"; save("mtb_clubes_state_2027", list); }
+          }
+          document.getElementById("mm-status").textContent = "✅ Estado actualizado correctamente.";
+          renderTab();
+        });
+
+        renderTab();
+        scrollActiveTabMob();
+      });
+    })();
+  </script>
+</body>
+</html>

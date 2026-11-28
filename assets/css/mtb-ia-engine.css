@@ -1,0 +1,978 @@
+/* ==========================================================================
+   MTB Pongo de Maenique · Capa Frontend de Ventas e IA (Edición 2027)
+   ========================================================================== */
+:root {
+  --mtb-green: #2D9236;
+  --mtb-green-dark: #1E461D;
+  --mtb-dark: #141916;
+  --mtb-gray: #F4F6F4;
+  --mtb-gold: #DC9A0E;
+  --mtb-border: #DCE4DC;
+}
+
+/* Header Verde Nativo: una sola fila limpia (Desktop + Mobile) */
+.elementor-22 .elementor-element.elementor-element-7dc9160 > .e-con-inner {
+  max-width: 1380px !important;
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+}
+.elementor-22 .elementor-element.elementor-element-3b56563 {
+  --width: auto !important;
+  margin-right: 8px;
+}
+.elementor-22 .elementor-element.elementor-element-988da79 img {
+  width: 76px !important;
+}
+.elementor-22 .elementor-element.elementor-element-2cc4819 {
+  gap: 6px !important;
+  flex-wrap: nowrap !important;
+}
+.elementor-22 .elementor-nav-menu--main .elementor-nav-menu {
+  flex-wrap: nowrap !important;
+}
+.elementor-22 .elementor-nav-menu--main .elementor-item {
+  white-space: nowrap !important;
+  padding-left: 7px !important;
+  padding-right: 7px !important;
+  font-size: 11.5px !important;
+}
+@media (min-width: 1380px) {
+  .elementor-22 .elementor-nav-menu--main .elementor-item {
+    padding-left: 9px !important;
+    padding-right: 9px !important;
+    font-size: 12.5px !important;
+  }
+}
+.elementor-22 .elementor-element.elementor-element-f41d2fd .elementor-button {
+  white-space: nowrap !important;
+  padding: 11px 14px !important;
+  font-size: 12.5px !important;
+}
+.elementor-22 .mtb-nav-admin-link {
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.14);
+}
+.elementor-22 .mtb-nav-admin-link:hover {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border-color: rgba(255, 255, 255, 0.75);
+}
+
+#mtb-header-lang-switch,
+#mtb-header-lang-switch-mobile,
+.mtb-lang-switch {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 6px;
+  overflow: hidden;
+  flex-shrink: 0;
+  margin-left: 4px;
+}
+#mtb-header-lang-switch-mobile {
+  margin-right: 10px;
+}
+.mtb-lang-switch button {
+  background: transparent;
+  color: #FFFFFF;
+  border: none;
+  padding: 4px 7px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1.2;
+}
+.mtb-lang-switch button.active {
+  background: #FFFFFF;
+  color: #1E461D;
+}
+
+/* Reemplazar WhatsApp Joinchat flotante por el Asistente IA */
+.joinchat,
+.joinchat__button,
+.joinchat__box {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Bloque B · Sección Fija de Lista de Espera / Captura M1 */
+#mtb-waitlist-section {
+  background: linear-gradient(135deg, #122215 0%, #1E461D 60%, #141916 100%);
+  color: #FFFFFF;
+  padding: 46px 20px;
+  font-family: 'Montserrat', sans-serif;
+  border-top: 3px solid var(--mtb-green);
+  border-bottom: 3px solid var(--mtb-gold);
+}
+#mtb-waitlist-section .mtb-wl-box {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.05fr 1.15fr;
+  gap: 32px;
+  align-items: center;
+}
+@media (max-width: 900px) {
+  #mtb-waitlist-section .mtb-wl-box { grid-template-columns: 1fr; }
+}
+.mtb-wl-tag {
+  display: inline-block;
+  background: rgba(220, 154, 14, 0.2);
+  border: 1px solid var(--mtb-gold);
+  color: #FDE68A;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+.mtb-wl-title {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.18;
+  margin: 0 0 12px 0;
+  color: #FFFFFF;
+}
+.mtb-wl-sub {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #D1D5DB;
+  margin-bottom: 18px;
+}
+.mtb-wl-perks {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+  color: #E5E7EB;
+}
+.mtb-wl-form-card {
+  background: #FFFFFF;
+  color: #1F2937;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+}
+.mtb-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media (max-width: 640px) { .mtb-grid-2 { grid-template-columns: 1fr; } }
+.mtb-field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #374151;
+  margin-bottom: 4px;
+}
+.mtb-field input,
+.mtb-field select,
+.mtb-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid #D1D5DB;
+  border-radius: 8px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  color: #111827;
+  background: #F9FAFB;
+}
+.mtb-btn-primary {
+  width: 100%;
+  background: var(--mtb-green);
+  color: #FFFFFF;
+  border: none;
+  padding: 13px 18px;
+  border-radius: 8px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.mtb-btn-primary:hover { background: #23742a; }
+.mtb-btn-secondary {
+  background: #111827;
+  color: #FFFFFF;
+  border: 1px solid #374151;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+/* Bloque C · Motor de Inscripción, Cupos 11 Categorías, Promo 6x5 y Dorsal Digital */
+#mtb-inscripcion-ia {
+  max-width: 1140px;
+  margin: 36px auto;
+  padding: 28px;
+  background: #FFFFFF;
+  border: 2px solid var(--mtb-green);
+  border-radius: 16px;
+  box-shadow: 0 18px 42px rgba(17,24,39,0.09);
+  font-family: 'Montserrat', sans-serif;
+  color: #1F2937;
+}
+.mtb-ins-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #E5E7EB;
+  padding-bottom: 16px;
+  margin-bottom: 22px;
+}
+.mtb-timer-pill {
+  background: #FEF3C7;
+  border: 1px solid #F59E0B;
+  color: #92400E;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 13px;
+}
+.mtb-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.mtb-cat-card {
+  border: 1.5px solid #E5E7EB;
+  border-radius: 10px;
+  padding: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: #F9FAFB;
+}
+.mtb-cat-card.selected {
+  border-color: var(--mtb-green);
+  background: #ECFDF5;
+  box-shadow: 0 4px 12px rgba(45,146,54,0.16);
+}
+.mtb-cat-card.soldout {
+  border-color: #FCA5A5;
+  background: #FEF2F2;
+  opacity: 0.9;
+}
+.mtb-bar-bg {
+  width: 100%;
+  height: 7px;
+  background: #E5E7EB;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 6px 0;
+}
+.mtb-bar-fill {
+  height: 100%;
+  background: var(--mtb-green);
+}
+.mtb-dorsal-ticket {
+  margin-top: 22px;
+  border: 2px dashed var(--mtb-green);
+  background: linear-gradient(135deg, #F0FDF4 0%, #FFFFFF 100%);
+  border-radius: 14px;
+  padding: 24px;
+}
+.mtb-dorsal-number {
+  font-size: 42px;
+  font-weight: 900;
+  color: #111827;
+  letter-spacing: 2px;
+  background: #FDE047;
+  display: inline-block;
+  padding: 6px 20px;
+  border-radius: 8px;
+  border: 2px solid #111827;
+}
+
+/* Bloque D · Widget Chatbot IA Bilingüe (en esquina inferior derecha en lugar de WhatsApp) */
+#mtb-chatbot-launcher {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  left: auto;
+  z-index: 99995;
+  background: linear-gradient(135deg, #2D9236 0%, #1E461D 100%);
+  color: #FFFFFF;
+  border: 2px solid #BBF7D0;
+  border-radius: 999px;
+  padding: 12px 18px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.32);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#mtb-chatbot-panel {
+  position: fixed;
+  bottom: 84px;
+  right: 24px;
+  left: auto;
+  width: 400px;
+  max-width: calc(100vw - 32px);
+  height: 560px;
+  max-height: calc(100vh - 110px);
+  background: #FFFFFF;
+  border: 1px solid #D1D5DB;
+  border-radius: 16px;
+  box-shadow: 0 24px 55px rgba(0,0,0,0.34);
+  z-index: 99996;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: 'Montserrat', sans-serif;
+}
+#mtb-chatbot-panel.open { display: flex; }
+.mtb-cb-head {
+  background: linear-gradient(135deg, #1E461D 0%, #2D9236 100%);
+  color: #FFFFFF;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.mtb-cb-guardrail {
+  background: #FEF3C7;
+  color: #92400E;
+  font-size: 11px;
+  padding: 6px 12px;
+  border-bottom: 1px solid #FDE68A;
+  font-weight: 600;
+}
+.mtb-cb-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  background: #F9FAFB;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mtb-msg {
+  max-width: 90%;
+  padding: 10px 13px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.mtb-msg.bot {
+  background: #FFFFFF;
+  color: #1F2937;
+  border: 1px solid #E5E7EB;
+  align-self: flex-start;
+}
+.mtb-msg.bot p {
+  margin: 4px 0;
+}
+.mtb-msg.bot ul {
+  margin: 5px 0;
+  padding-left: 16px;
+}
+.mtb-msg.bot li {
+  margin-bottom: 3px;
+}
+.mtb-msg.user {
+  background: var(--mtb-green);
+  color: #FFFFFF;
+  align-self: flex-end;
+}
+.mtb-cb-quick {
+  padding: 7px 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  background: #FFFFFF;
+  border-top: 1px solid #E5E7EB;
+  max-height: 76px;
+  overflow-y: auto;
+}
+.mtb-cb-quick button {
+  background: #F3F4F6;
+  border: 1px solid #D1D5DB;
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #1F2937;
+  cursor: pointer;
+}
+.mtb-cb-quick button:hover { background: #ECFDF5; border-color: var(--mtb-green); }
+.mtb-cb-input-row {
+  display: flex;
+  gap: 6px;
+  padding: 10px 12px;
+  border-top: 1px solid #E5E7EB;
+  background: #FFFFFF;
+}
+.mtb-cb-input-row input {
+  flex: 1;
+  border: 1px solid #D1D5DB;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12.5px;
+  font-family: inherit;
+}
+
+/* Cookie Banner (esquina inferior izquierda para no chocar con Asistente IA) + Exit Intent Modal */
+#mtb-cookie-banner {
+  position: fixed;
+  bottom: 18px;
+  left: 24px;
+  right: auto;
+  max-width: 390px;
+  background: #111827;
+  color: #F9FAFB;
+  padding: 13px 15px;
+  border-radius: 12px;
+  border: 1px solid #374151;
+  box-shadow: 0 16px 36px rgba(0,0,0,0.35);
+  z-index: 99990;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  line-height: 1.5;
+}
+#mtb-exit-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.68);
+  z-index: 99998;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: 'Montserrat', sans-serif;
+}
+#mtb-exit-modal.open { display: flex; }
+.mtb-modal-card {
+  background: #FFFFFF;
+  color: #111827;
+  max-width: 500px;
+  width: 100%;
+  border-radius: 16px;
+  padding: 26px;
+  position: relative;
+  border-top: 6px solid var(--mtb-green);
+}
+
+/* Bloque Legal Estilo Lifextreme adaptado a MTB Pongo de Maenique */
+#mtb-legal-footer {
+  background: #0B111A;
+  color: #94A3B8;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  padding: 22px 20px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  line-height: 1.5;
+}
+#mtb-legal-footer .mtb-lf-inner {
+  max-width: 1260px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+#mtb-legal-footer .mtb-lf-copy {
+  font-size: 11.5px;
+  color: #94A3B8;
+  max-width: 210px;
+}
+#mtb-legal-footer .mtb-lf-links {
+  flex: 1;
+  min-width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#mtb-legal-footer .mtb-lf-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+}
+#mtb-legal-footer a.mtb-lf-link {
+  color: #CBD5E1;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: color 0.15s;
+}
+#mtb-legal-footer a.mtb-lf-link:hover {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+#mtb-legal-footer .mtb-lf-badges {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+#mtb-legal-footer .mtb-lf-badge {
+  background: #131B26;
+  border: 1px solid #1E293B;
+  border-radius: 8px;
+  padding: 8px 12px;
+  min-width: 74px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: #E2E8F0;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   100 % RESPONSIVE MOBILE-FIRST ADAPTION (Phones, Tablets & Admin Panel)
+   ========================================================================== */
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.mkt-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  align-items: center;
+}
+
+.mtb-hdr-mob-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  order: 3;
+}
+.mtb-hdr-mob-btn {
+  display: none;
+  background: rgba(0, 0, 0, 0.22);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 7px;
+  padding: 6px 11px;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Claridad de logo negro en barra oscura móvil de WordPress */
+@media (max-width: 1024px) {
+  .elementor-22 .elementor-element-a9f0697 img,
+  .elementor-22 .elementor-element-2796dc7 img,
+  .elementor-22 img[src*="logo-negro"] {
+    background: rgba(255, 255, 255, 0.94);
+    padding: 3px 7px;
+    border-radius: 7px;
+  }
+}
+
+/* Header verde personalizado colapsable para móviles (.mtb-hdr en 9 páginas) */
+@media (max-width: 960px) {
+  .mtb-hdr {
+    padding: 10px 14px !important;
+    gap: 8px !important;
+  }
+  .mtb-hdr-mob-controls {
+    order: 2;
+    margin-left: auto;
+  }
+  .mtb-hdr-mob-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mtb-hdr nav {
+    order: 3;
+    display: none !important;
+    width: 100%;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 6px !important;
+    padding-top: 10px;
+    margin-top: 4px;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+  }
+  .mtb-hdr nav.open {
+    display: flex !important;
+  }
+  .mtb-hdr nav a {
+    padding: 8px 10px !important;
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.12);
+    text-align: left;
+  }
+}
+
+@media (max-width: 768px) {
+  .mkt-two-col {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  /* Evitar solapamiento entre Cookie Banner y Kori Chatbot en pantallas <= 768px */
+  #mtb-chatbot-launcher {
+    bottom: 14px;
+    right: 14px;
+    left: auto;
+    padding: 10px 14px;
+    font-size: 12px;
+    z-index: 99999;
+  }
+  #mtb-chatbot-panel {
+    left: 10px;
+    right: 10px;
+    bottom: 64px;
+    width: auto;
+    max-width: none;
+    height: min(510px, calc(100vh - 84px));
+    max-height: calc(100vh - 84px);
+    z-index: 100000;
+  }
+  #mtb-cookie-banner {
+    left: 10px;
+    right: 10px;
+    bottom: 68px;
+    max-width: none;
+    padding: 10px 12px;
+    font-size: 11.5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    z-index: 99990;
+  }
+  #mtb-cookie-banner .mtb-ck-txt {
+    margin-bottom: 0 !important;
+    flex: 1;
+  }
+
+  /* Portada Lista Prioritaria, Blog, Legales y Footer Móvil */
+  #mtb-waitlist-section {
+    padding: 30px 14px;
+  }
+  .mtb-wl-title {
+    font-size: 22px;
+  }
+  .mtb-wl-form-card {
+    padding: 18px 14px;
+  }
+  .mtb-hero-sub {
+    padding: 32px 14px !important;
+  }
+  .mtb-hero-sub h1,
+  .legal-hero h1 {
+    font-size: 24px !important;
+    line-height: 1.2 !important;
+  }
+  .mtb-wrap {
+    padding: 20px 12px !important;
+  }
+  .mtb-card,
+  .legal-wrap,
+  .rec-card {
+    padding: 18px 14px !important;
+    margin: 16px 0 !important;
+  }
+  .blog-grid {
+    grid-template-columns: 1fr !important;
+  }
+  #bm-wl-form {
+    grid-template-columns: 1fr !important;
+  }
+  .mtb-table-wrap,
+  .adm-table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Footer legal compacto con espacio libre abajo para botón Kori */
+  #mtb-legal-footer {
+    padding: 18px 14px 86px 14px;
+  }
+  #mtb-legal-footer .mtb-lf-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  #mtb-legal-footer .mtb-lf-links {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   CARRITO BICICLETA + CHECKOUT MULTI-PASARELA DEMO (6 MÉTODOS)
+   ========================================================================== */
+#mtb-custom-cart-btn,
+#mtb-wp-mob-cart-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(0, 0, 0, 0.22);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  padding: 5px 10px;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+#mtb-wp-mob-cart-btn {
+  margin-right: 6px;
+  flex-shrink: 0;
+}
+@media (min-width: 1025px) {
+  #mtb-wp-mob-cart-btn {
+    display: none !important;
+  }
+}
+#mtb-custom-cart-qty,
+#mtb-wp-mob-cart-qty {
+  background: #DC2626;
+  color: #FFFFFF;
+  border-radius: 999px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10.5px;
+  font-weight: 900;
+}
+#mtb-cart-toast {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 100020;
+  background: #14532D;
+  color: #FFFFFF;
+  border: 1.5px solid #4ADE80;
+  border-radius: 10px;
+  padding: 11px 16px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-10px);
+  transition: all 0.22s ease;
+  max-width: calc(100vw - 28px);
+}
+#mtb-cart-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+#mtb-cart-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.62);
+  z-index: 100005;
+  display: none;
+}
+#mtb-cart-backdrop.open { display: block; }
+#mtb-cart-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(440px, 100vw);
+  background: #FFFFFF;
+  z-index: 100006;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -12px 0 40px rgba(0, 0, 0, 0.32);
+  font-family: 'Montserrat', sans-serif;
+  transform: translateX(102%);
+  transition: transform 0.24s ease;
+}
+#mtb-cart-drawer.open { transform: translateX(0); }
+.mtb-cd-head {
+  background: linear-gradient(135deg, #111827 0%, #1E461D 100%);
+  color: #FFFFFF;
+  padding: 16px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px solid #2D9236;
+}
+.mtb-cd-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+}
+.mtb-cd-item {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  padding: 10px;
+  margin-bottom: 10px;
+  background: #FFFFFF;
+}
+.mtb-cd-item img {
+  width: 54px;
+  height: 54px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.mtb-qty-box {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #D1D5DB;
+  border-radius: 7px;
+  overflow: hidden;
+}
+.mtb-qty-box button {
+  background: #F3F4F6;
+  border: none;
+  padding: 4px 10px;
+  font-weight: 800;
+  cursor: pointer;
+  color: #111827;
+}
+.mtb-qty-box span {
+  padding: 0 9px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #111827;
+}
+.mtb-cd-foot {
+  border-top: 1px solid #E5E7EB;
+  background: #F9FAFB;
+  padding: 14px 16px;
+}
+
+#mtb-checkout-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  z-index: 100010;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  font-family: 'Montserrat', sans-serif;
+}
+#mtb-checkout-modal.open { display: flex; }
+.mtb-co-card {
+  background: #FFFFFF;
+  width: min(920px, 100%);
+  max-height: 92vh;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+}
+.mtb-co-head {
+  background: linear-gradient(135deg, #111827 0%, #1E461D 100%);
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px solid #2D9236;
+}
+.mtb-co-grid {
+  padding: 18px 20px;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 20px;
+}
+.mtb-pm-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+.mtb-pm-tab {
+  background: #FFFFFF;
+  border: 1.5px solid #D1D5DB;
+  border-radius: 8px;
+  padding: 8px 6px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #1F2937;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: center;
+}
+.mtb-pm-tab.active {
+  background: #ECFDF5;
+  border-color: #2D9236;
+  color: #166534;
+  box-shadow: 0 3px 10px rgba(45, 146, 54, 0.16);
+}
+.mtb-mini-pill {
+  background: #E5E7EB;
+  color: #111827;
+  border: none;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.mtb-co-card .btn-xs {
+  background: #2D9236;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: inherit;
+}
+.mtb-co-card .btn-xs.dark { background: #111827; }
+.mtb-co-card .btn-xs.gold { background: #DC9A0E; color: #111827; }
+@media (max-width: 768px) {
+  .mtb-co-grid {
+    grid-template-columns: 1fr;
+    padding: 14px;
+    gap: 16px;
+  }
+  .mtb-pm-tabs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  #mtb-checkout-modal {
+    padding: 8px;
+  }
+  .mtb-co-card {
+    max-height: 95vh;
+  }
+}

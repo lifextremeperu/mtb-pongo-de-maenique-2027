@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Libro de Reclamaciones Virtual – MTB Pongo de Maenique 2027</title>
+  <meta name="description" content="Libro de Reclamaciones Virtual conforme al Código de Protección y Defensa del Consumidor (INDECOPI · Ley N.º 29571) para MTB Pongo de Maenique." />
+  <link rel="icon" href="/wp-content/uploads/2024/11/icono-100x100.png" sizes="32x32" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/mtb-ia-engine.css?v=2027.6" />
+  <style>
+    body { margin:0; font-family:'Montserrat',sans-serif; background:#F4F6F4; color:#1F2937; }
+    .mtb-hdr { background:#2D9236; padding:10px 20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+    .mtb-hdr nav { display:flex; gap:14px; flex-wrap:wrap; align-items:center; }
+    .mtb-hdr a { color:#fff; text-decoration:none; font-weight:600; font-size:12px; text-transform:uppercase; white-space:nowrap; }
+    .mtb-hdr a.admin-link { border:1px solid rgba(255,255,255,0.45); background:rgba(0,0,0,0.16); padding:5px 10px; border-radius:6px; }
+    .mtb-hdr a.cta-link { border:1px solid #fff; padding:8px 14px; font-weight:700; }
+    .rec-card { max-width:860px; margin:30px auto; background:#fff; border:1px solid #E5E7EB; border-radius:16px; padding:30px 26px; box-shadow:0 8px 26px rgba(0,0,0,0.06); }
+    .rec-sec-title { font-size:16px; font-weight:800; color:#111827; border-bottom:2px solid #E5E7EB; padding-bottom:6px; margin:20px 0 12px 0; }
+  </style>
+</head>
+<body>
+  <header class="mtb-hdr">
+    <a href="/"><img src="/wp-content/uploads/2025/11/logo-negro.png" alt="MTB Pongo de Maenique" style="height:46px;" /></a>
+    <nav>
+      <a href="/">Inicio</a>
+      <a href="/categorias/">Categorías</a>
+      <a href="/nosotros/">Nosotros</a>
+      <a href="/preguntas-frecuentes/">Preguntas Frecuentes</a>
+      <a href="/la-ruta/">La Ruta</a>
+      <a href="/blog/">Blog</a>
+      <a href="/contacto/">Contacto</a>
+      <a href="/admin-demo/" class="admin-link">Panel Admin</a>
+      <a href="/incripcion-mtb-2026/" class="cta-link">INSCRIBIRME</a>
+    </nav>
+  </header>
+
+  <main style="padding:0 16px;">
+    <div class="rec-card">
+      <div style="display:flex; align-items:center; gap:14px; margin-bottom:14px;">
+        <div style="width:52px; height:52px; border-radius:12px; background:#FFEDD5; color:#EA580C; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </div>
+        <div>
+          <h1 style="margin:0; font-size:28px; font-weight:900; color:#111827; text-transform:uppercase;">Libro de Reclamaciones Virtual</h1>
+          <div style="font-size:12.5px; color:#4B5563; font-weight:600;">Conforme al Código de Protección y Defensa del Consumidor (Ley N.º 29571 · D.S. N.º 011-2011-PCM · Ley N.º 31435)</div>
+        </div>
+      </div>
+
+      <div style="background:#F3F4F6; border-left:4px solid #2D9236; padding:12px 16px; border-radius:8px; font-size:13px; color:#374151; margin-bottom:20px;">
+        <div><strong>Proveedor:</strong> MTB Pongo de Maenique — Organización Deportiva y Expediciones</div>
+        <div><strong>Sede Operativa:</strong> Quillabamba, La Convención, Cusco, Perú · <strong>Teléfono / WhatsApp:</strong> +51 913 642 185 · <strong>Correo:</strong> mtbpongodemaenique@gmail.com</div>
+      </div>
+
+      <form id="mtb-reclamaciones-form">
+        <div class="rec-sec-title">1. Identificación del Consumidor Reclamante</div>
+        <div class="mtb-grid-2" style="margin-bottom:10px;">
+          <div class="mtb-field"><label>Nombres y Apellidos *</label><input required name="nombre" placeholder="Ej. Luis Fernando Quispe" /></div>
+          <div class="mtb-field"><label>DNI / CE / Pasaporte *</label><input required name="documento" placeholder="Ej. 70451234" /></div>
+          <div class="mtb-field"><label>Teléfono / WhatsApp *</label><input required name="telefono" placeholder="+51 984 000 000" /></div>
+          <div class="mtb-field"><label>Correo Electrónico *</label><input required type="email" name="email" placeholder="correo@ejemplo.com" /></div>
+        </div>
+        <div class="mtb-field" style="margin-bottom:14px;"><label>Domicilio *</label><input required name="domicilio" placeholder="Dirección / Ciudad" /></div>
+
+        <div class="rec-sec-title">2. Identificación del Bien o Servicio Contratado</div>
+        <div class="mtb-grid-2" style="margin-bottom:10px;">
+          <div class="mtb-field">
+            <label>Modalidad / Servicio *</label>
+            <select name="servicio" required>
+              <option>Inscripción Paquete Todo Soporte</option>
+              <option>Inscripción Paquete Acompañante</option>
+              <option>Inscripción Solo Carrera (Local)</option>
+              <option>Servicio de Logística / Transporte</option>
+              <option>Otro servicio del evento</option>
+            </select>
+          </div>
+          <div class="mtb-field"><label>Monto Reclamado (USD / PEN, opcional)</label><input name="monto" placeholder="Ej. $490 USD" /></div>
+        </div>
+        <div class="mtb-field" style="margin-bottom:14px;"><label>Descripción breve del servicio o compra *</label><input required name="descripcion" placeholder="Ej. Inscripción Preventa Edición 2027" /></div>
+
+        <div class="rec-sec-title">3. Detalle del Reclamo o Queja y Pedido</div>
+        <div style="margin-bottom:12px; display:grid; gap:6px; font-size:13px;">
+          <label style="cursor:pointer;"><input type="radio" name="tipo" value="Reclamo" required checked /> <strong>Reclamo:</strong> Disconformidad relacionada con los servicios o productos contratados.</label>
+          <label style="cursor:pointer;"><input type="radio" name="tipo" value="Queja" required /> <strong>Queja:</strong> Disconformidad respecto a la atención al cliente (no relacionada directamente al bien).</label>
+        </div>
+        <div class="mtb-field" style="margin-bottom:10px;"><label>Detalle de los hechos *</label><textarea required name="detalle" rows="4" placeholder="Describe claramente lo ocurrido..."></textarea></div>
+        <div class="mtb-field" style="margin-bottom:14px;"><label>Pedido concreto del consumidor *</label><textarea required name="pedido" rows="2" placeholder="Indica la solución que solicitas..."></textarea></div>
+
+        <p style="font-size:11.5px; color:#6B7280; margin-bottom:14px;">Conforme a la Ley N.º 31435, la organización brindará respuesta formal a su correo electrónico en un plazo máximo de <strong>15 días hábiles improrrogables</strong>.</p>
+        <button type="submit" class="mtb-btn-primary">📋 Registrar Hoja de Reclamación Oficial →</button>
+      </form>
+
+      <div id="rec-receipt" style="display:none; margin-top:20px; background:#ECFDF5; border:2px solid #2D9236; border-radius:12px; padding:20px;">
+        <div style="font-size:12px; font-weight:800; color:#166534;">✅ HOJA DE RECLAMACIÓN REGISTRADA</div>
+        <h2 style="margin:6px 0; font-size:22px; font-weight:900; color:#111827;">Código de Registro: <span id="rec-code"></span></h2>
+        <p id="rec-summary" style="font-size:13px; color:#1F2937; margin:6px 0 14px 0;"></p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" onclick="window.print()" class="mtb-btn-secondary">🖨️ Imprimir Constancia</button>
+          <a href="/" class="mtb-btn-secondary" style="background:#2D9236; border-color:#2D9236;">← Volver al Sitio</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/assets/data/mtb_data_bundle.js?v=2027.6"></script>
+  <script src="/assets/js/mtb-i18n-en.js?v=2027.6"></script>
+  <script src="/assets/js/mtb-ia-engine.js?v=2027.6"></script>
+  <script src="/assets/js/mtb-cart-checkout.js?v=2027.6"></script>
+  <script>
+    (function () {
+      const KEY = "mtb_reclamaciones_2027";
+      document.getElementById("mtb-reclamaciones-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        let list = [];
+        try { list = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (err) { list = []; }
+        const seq = String(list.length + 1).padStart(3, "0");
+        const code = `LR-2027-${seq}`;
+        const entry = {
+          codigo: code,
+          nombre: fd.get("nombre"),
+          documento: fd.get("documento"),
+          telefono: fd.get("telefono"),
+          email: fd.get("email"),
+          domicilio: fd.get("domicilio"),
+          servicio: fd.get("servicio"),
+          monto: fd.get("monto") || "-",
+          descripcion: fd.get("descripcion"),
+          tipo: fd.get("tipo"),
+          detalle: fd.get("detalle"),
+          pedido: fd.get("pedido"),
+          fecha: new Date().toISOString().slice(0, 10)
+        };
+        list.unshift(entry);
+        localStorage.setItem(KEY, JSON.stringify(list));
+
+        e.target.style.display = "none";
+        document.getElementById("rec-code").textContent = code;
+        document.getElementById("rec-summary").textContent = `${entry.tipo} registrado a nombre de ${entry.nombre} (${entry.email}) por "${entry.servicio}". Fecha: ${entry.fecha}. Plazo máximo de respuesta: 15 días hábiles.`;
+        document.getElementById("rec-receipt").style.display = "block";
+      });
+    })();
+  </script>
+</body>
+</html>
